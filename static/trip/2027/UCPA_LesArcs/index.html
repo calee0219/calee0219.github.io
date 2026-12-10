@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" href="data:," />
+  <title>UCPA Les Arcs 2027｜2/27–3/6 越野滑雪週</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#102737; --ink-2:#314858; --muted:#617380; --snow:#f5f8f8; --white:#fff;
+      --ice:#d8eef0; --teal:#0e6672; --deep:#143c54; --orange:#e56b35; --amber:#f3b64b;
+      --red:#b63f35; --green:#2f7158; --line:#cad8dc; --shadow:0 18px 45px rgba(16,39,55,.11);
+      --sans:"Noto Sans TC",sans-serif; --mono:"IBM Plex Mono",monospace;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--snow);color:var(--ink);font-family:var(--sans);line-height:1.65}
+    button,a{font:inherit}
+    a{color:inherit}
+    .topline{height:7px;background:linear-gradient(90deg,var(--teal) 0 68%,var(--orange) 68%)}
+    .hero{position:relative;overflow:hidden;background:var(--deep);color:#fff;padding:56px max(24px,calc((100vw - 1180px)/2)) 48px}
+    .hero:after{content:"";position:absolute;right:-8vw;top:-170px;width:600px;height:600px;border:1px solid rgba(255,255,255,.15);border-radius:50%;box-shadow:0 0 0 80px rgba(255,255,255,.025),0 0 0 160px rgba(255,255,255,.02)}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.35fr .65fr;gap:52px;align-items:end;max-width:1180px;margin:auto}
+    .eyebrow{font:600 12px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#9fd9df;margin:0 0 16px}
+    h1{font-size:clamp(36px,6vw,72px);line-height:1.06;letter-spacing:-.045em;margin:0;max-width:820px}
+    .hero-copy{font-size:18px;color:#dbe9ed;max-width:720px;margin:22px 0 0}
+    .route-code{font:600 13px/1.6 var(--mono);color:#fff;margin-top:30px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .route-code span{color:#97bbc5}.route-code b{color:#f4bc63}
+    .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.2)}
+    .hero-stat{padding:18px;background:rgba(12,47,66,.78)}
+    .hero-stat strong{font:600 26px/1 var(--mono);display:block;margin-bottom:7px}.hero-stat span{font-size:12px;color:#bed1d7}
+    .nav-wrap{position:sticky;top:0;z-index:10;background:rgba(245,248,248,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1180px;margin:auto;display:flex;gap:8px;padding:10px 20px;flex-wrap:wrap}.nav::-webkit-scrollbar{display:none}
+    .nav a{text-decoration:none;white-space:nowrap;padding:9px 13px;border-radius:6px;font-size:13px;font-weight:700;color:var(--ink-2)}.nav a:hover,.nav a:focus{background:var(--ice);color:var(--teal)}
+    main{max-width:1180px;margin:auto;padding:42px 22px 80px}
+    section{scroll-margin-top:76px;margin:0 0 70px}
+    .section-head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:26px}
+    .section-head h2{font-size:clamp(26px,4vw,42px);line-height:1.18;letter-spacing:-.035em;margin:0}.section-head p{max-width:500px;margin:0;color:var(--muted);font-size:14px}
+    .status-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+    .status-item{background:#fff;padding:17px 18px;border-top:4px solid var(--teal);box-shadow:0 8px 24px rgba(16,39,55,.06)}
+    .status-item.warn{border-color:var(--amber)}.status-item.danger{border-color:var(--red)}
+    .status-item small{display:block;color:var(--muted);font-size:12px}.status-item strong{display:block;margin-top:6px;font-size:16px}
+    .route-rail{display:grid;grid-template-columns:repeat(7,1fr);align-items:start;gap:0;margin:34px 0}
+    .route-stop{position:relative;text-align:center;padding-top:31px;font-size:12px;color:var(--muted)}
+    .route-stop:before{content:"";position:absolute;top:8px;left:0;right:0;height:4px;background:var(--line)}
+    .route-stop:first-child:before{left:50%}.route-stop:last-child:before{right:50%}
+    .route-stop:after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;background:var(--white);border:5px solid var(--teal);box-shadow:0 0 0 3px var(--snow)}
+    .route-stop.major:after{border-color:var(--orange)}.route-stop b{display:block;color:var(--ink);font-size:13px}
+    .recommend{display:grid;grid-template-columns:80px 1fr;gap:18px;background:var(--ice);padding:22px;border-radius:10px;margin:24px 0}.recommend .flag{font:700 12px/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}.recommend p{margin:0}
+    .place-panel{display:none;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}.place-panel.active{display:grid;grid-template-columns:minmax(230px,.62fr) 1.38fr}.place-intro{padding:30px;background:var(--ink);color:#fff}.place-intro .place-kicker{font:600 11px/1.2 var(--mono);letter-spacing:.12em;color:#9fd9df;text-transform:uppercase}.place-intro h3{font-size:29px;line-height:1.15;margin:12px 0}.place-intro p{color:#d7e4e8;margin:0;font-size:14px}.place-facts{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2)}.place-fact strong{display:block;font:600 18px/1 var(--mono);color:#f4bc63}.place-fact span{font-size:11px;color:#bfd0d6}.place-body{padding:27px 30px}.place-story{font-size:15px;color:var(--ink-2);margin:0 0 20px}.place-guide{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}.guide-row{padding:14px 0;border-top:1px solid var(--line)}.guide-row b{display:block;font-size:13px;color:var(--teal);margin-bottom:4px}.guide-row p{margin:0;font-size:13px;color:var(--ink-2)}.guide-row.wide{grid-column:1/-1}.source-link{display:inline-block;margin-top:8px;font:600 10px/1.3 var(--mono);color:var(--teal);text-decoration:none;border-bottom:1px solid #9bc6cb}.source-link:hover,.source-link:focus{color:var(--orange);border-color:var(--orange)}
+    .warning{border-left:5px solid var(--orange);background:#fff6ef;padding:15px 17px;margin-top:18px;color:#713718}.source{display:inline-block;font:500 10px/1 var(--mono);letter-spacing:.04em;color:#48606c;background:#e7eef0;padding:5px 7px;border-radius:3px;margin:2px 3px 2px 0}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.filters button{border:0;background:#dfe8ea;color:#324d5a;padding:9px 13px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px}.filters button.active{background:var(--orange);color:#fff}
+    .days{display:grid;gap:14px}.day{display:grid;grid-template-columns:136px 1fr;background:#fff;border:1px solid var(--line);min-height:160px}.day.hidden{display:none}.date-block{padding:22px 12px;background:var(--ink);color:#fff;overflow:visible}.date-block .dow{font:500 10px/1 var(--mono);letter-spacing:.1em;color:#9fd9df}.date-block strong{font:600 23px/1.15 var(--mono);display:block;margin:10px 0 5px;white-space:nowrap;letter-spacing:-.04em}.date-block span{font-size:11px;color:#c8d7dc}.day-content{padding:20px 23px}.day-title{display:flex;gap:12px;justify-content:space-between;align-items:start;margin-bottom:12px}.day-title h3{font-size:19px;margin:0}.pill{font:600 10px/1 var(--mono);padding:6px 8px;border-radius:3px;background:#e7f1ed;color:var(--green);white-space:nowrap}.pill.holiday{background:#fff0dc;color:#925614}.pill.drive{background:#e6edf4;color:#31536e}.pill.alert{background:#fae8e7;color:var(--red)}
+    .slots{display:grid;gap:9px}.slot{display:grid;grid-template-columns:82px 1fr;gap:14px;border-top:1px solid #e5ecee;padding-top:9px}.slot time{font:600 12px/1.55 var(--mono);color:var(--teal)}.slot p{margin:0;font-size:14px}.slot em{font-style:normal;color:var(--muted)}
+    .flow-note{display:flex;gap:10px;align-items:flex-start;background:#edf4f5;border:1px solid var(--line);padding:15px 17px;margin-bottom:18px;font-size:13px;color:var(--ink-2)}.flow-note strong{color:var(--teal);white-space:nowrap}.flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.flow-day{background:#fff;border:1px solid var(--line)}.flow-day.full{grid-column:1/-1}.flow-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;padding:20px 22px;background:var(--ink);color:#fff}.flow-head .flow-date{font:600 23px/1 var(--mono)}.flow-head .flow-date small{display:block;font:500 10px/1.3 var(--sans);color:#a9c5ce;margin-top:7px}.flow-head h3{font-size:17px;line-height:1.35;text-align:right;margin:0}.flow-status{display:inline-block;margin-top:7px;padding:4px 7px;border-radius:3px;background:#f5dfb6;color:#704300;font:700 10px/1 var(--mono)}.flow-status.confirmed{background:#dceee6;color:#215c46}.flow-list{list-style:none;margin:0;padding:8px 22px 15px}.flow-item{display:grid;grid-template-columns:90px 17px 1fr;gap:11px;padding:14px 0;border-top:1px solid #e4ecee}.flow-item:first-child{border-top:0}.flow-time{font:600 11px/1.45 var(--mono);color:var(--teal)}.flow-marker{position:relative}.flow-marker:before{content:"";position:absolute;top:5px;left:4px;width:8px;height:8px;border-radius:50%;background:var(--teal)}.flow-marker:after{content:"";position:absolute;top:16px;bottom:-20px;left:7px;width:2px;background:#cfdbde}.flow-item:last-child .flow-marker:after{display:none}.flow-item.drive .flow-marker:before{background:var(--orange)}.flow-item.transit .flow-marker:before{background:#315f82}.flow-copy strong{display:block;font-size:14px;line-height:1.4}.flow-copy p{margin:4px 0 0;font-size:12px;color:var(--ink-2)}.flow-copy .adjacent{margin-top:7px;padding:8px 10px;background:var(--snow);font:500 11px/1.55 var(--mono);color:#405a67}.flow-copy .buffer{color:#8d4b1f;font-weight:700}.flow-sources{padding:12px 22px 16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.flow-sources a{color:var(--teal);text-decoration:none;border-bottom:1px solid #9bc6cb}.flow-sources a:hover,.flow-sources a:focus{color:var(--orange);border-color:var(--orange)}
+    .route-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.drive-card{background:#fff;border:1px solid var(--line);padding:22px;position:relative;overflow:hidden}.drive-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--teal)}.drive-card.risk:before{background:var(--orange)}.drive-card h3{margin:0 0 14px;font-size:18px}.big-time{font:600 28px/1.1 var(--mono);color:var(--deep)}.big-time small{display:block;font:500 11px/1.5 var(--sans);color:var(--muted);margin-top:6px}.drive-card ul{padding-left:18px;margin:15px 0 0;font-size:13px;color:var(--ink-2)}
+    .split{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.panel{background:#fff;border:1px solid var(--line);padding:24px}.panel h3{margin:0 0 16px;font-size:21px}.rental-choice{border-top:1px solid var(--line);padding:14px 0}.rental-choice:first-of-type{border-top:0;padding-top:0}.rental-choice b{display:block}.rental-choice p{font-size:13px;color:var(--muted);margin:4px 0}
+    .checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}.checklist li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:14px}.checklist li:before{content:"";width:12px;height:12px;border:2px solid var(--teal);margin-top:5px;transform:rotate(45deg)}
+    .open-q{background:#1a3444;color:#fff;padding:28px}.open-q h3{margin:0 0 12px}.open-q ul{margin:0;padding-left:20px;color:#d8e5e8}.open-q .source{background:rgba(255,255,255,.12);color:#d9e8ea}
+    footer{padding:28px 22px 50px;max-width:1180px;margin:auto;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+    @media(max-width:820px){
+      .hero{padding-top:40px}.hero-grid{grid-template-columns:1fr}.hero-stats{max-width:520px}.section-head{grid-template-columns:1fr}.status-strip{grid-template-columns:1fr 1fr}.route-rail{grid-template-columns:1fr;margin-left:10px}.route-stop{text-align:left;padding:0 0 22px 38px}.route-stop:before{top:0;bottom:0;left:8px;right:auto;width:4px;height:auto}.route-stop:first-child:before{left:8px;top:9px}.route-stop:last-child:before{right:auto;bottom:auto;height:9px}.route-stop:after{top:0;left:10px}.place-panel.active{grid-template-columns:1fr}.place-guide{grid-template-columns:1fr}.guide-row.wide{grid-column:auto}.flow-grid{grid-template-columns:1fr}.flow-day.full{grid-column:auto}.route-cards{grid-template-columns:1fr}.split{grid-template-columns:1fr}.day{grid-template-columns:92px 1fr}.slot{grid-template-columns:70px 1fr}.recommend{grid-template-columns:1fr}.recommend .flag{margin-bottom:-8px}}
+    @media(max-width:520px){
+      .hero{padding-inline:20px}.hero-stats{grid-template-columns:1fr 1fr}.hero-stat{padding:14px}.status-strip{grid-template-columns:1fr}.flow-note{display:block}.flow-note strong{display:block;margin-bottom:5px}.flow-head{display:block}.flow-head h3{text-align:left;margin-top:10px}.flow-list{padding-inline:16px}.flow-item{grid-template-columns:72px 14px 1fr;gap:8px}.flow-copy .adjacent{font-size:10px}.day{grid-template-columns:1fr}.date-block{display:flex;align-items:center;gap:14px;padding:14px 18px}.date-block strong{margin:0;font-size:22px}.date-block span{margin-left:auto}.day-content{padding:18px}.day-title{display:block}.pill{display:inline-block;margin-top:7px}.slot{grid-template-columns:1fr;gap:2px}.route-code{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">27 Feb — 06 Mar 2027 · UCPA Les Arcs · Arc 1600</p>
+        <h1>二月去 Les Arcs，上 UCPA 越野滑雪課。</h1>
+        <p class="hero-copy">2/27 週六提前一晚到 Arc 1600，2/28–3/6 六天行程：全包食宿＋Vallée des Arcs 雪票＋雪具安全裝備，4 次嚮導帶隊越野滑雪。倫敦出發：Southend 飛日內瓦＋六人包車直達山上。</p>
+        <div class="route-code"><span>SEN</span> → <b>GVA</b> → <b>ARC 1600</b> → <span>PARADISKI</span></div>
+      </div>
+      <div class="hero-stats" aria-label="旅程摘要">
+        <div class="hero-stat"><strong>8</strong><span>天｜2/27–3/6</span></div>
+        <div class="hero-stat"><strong>6</strong><span>滑雪日｜2/28–3/5</span></div>
+        <div class="hero-stat"><strong>4</strong><span>次嚮導越野滑雪</span></div>
+        <div class="hero-stat"><strong>€852.53</strong><span>UCPA 總價｜已付 €256</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrap"><nav class="nav" aria-label="頁面導覽">
+    <a href="#overview">總覽</a><a href="#transport">交通</a><a href="#flow">逐日細流</a><a href="#days">每日行程</a><a href="#ucpa">UCPA 行程</a><a href="#packing">打包</a><a href="#beginner">新手指南</a><a href="#training">行前訓練</a><a href="#tbd">待確認</a>
+  </nav></div>
+
+  <main>
+    <section id="overview">
+      <div class="section-head"><h2>先看結論</h2><p>機票＋包車已選定方案，最大變數是包車報價、UCPA 尾款期限，以及加住那晚的晚餐。</p></div>
+      <div class="status-strip">
+        <div class="status-item warn"><small>UCPA 尾款</small><strong>€596.53，1/27 前付清</strong></div>
+        <div class="status-item danger"><small>歐洲之星滑雪專列</small><strong>這兩個週末不開</strong></div>
+        <div class="status-item"><small>六人包車</small><strong>來回約 £100／人</strong></div>
+        <div class="status-item warn"><small>2/27 到山上</small><strong>約 20:30，晚餐待確認</strong></div>
+      </div>
+      <div class="route-rail" aria-label="主要路線">
+        <div class="route-stop"><b>家裡出發</b>2/27 11:00</div>
+        <div class="route-stop"><b>Southend</b>14:15 起飛</div>
+        <div class="route-stop"><b>日內瓦</b>16:50 到</div>
+        <div class="route-stop major"><b>Arc 1600</b>約 20:30 到</div>
+        <div class="route-stop"><b>滑雪 6 天</b>2/28–3/5</div>
+        <div class="route-stop"><b>日內瓦</b>3/6 19:05 起飛</div>
+        <div class="route-stop"><b>回到家</b>約 21:30</div>
+      </div>
+      <div class="recommend"><div class="flag">主方案</div><p><strong>機票選 #2：easyJet Southend 14:15 → 日內瓦 16:50 去、3/6 日內瓦 19:05 → Gatwick 19:40 回，含一件托運 £157.46；日內瓦機場六人包車直達 Arc 1600，來回約 £100／人；交通合計約 £257.46／人。</strong>歐洲之星滑雪專列 2/27 與 3/6 都不在營運期內，火車方案出局。包車比 Ben's Bus 共享座位（£96／人來回）只貴約 £4，但直達、不用等別人、時間自己定。</p></div>
+      <div class="recommend"><div class="flag">UCPA</div><p><strong>Les Arcs Portes de la Vanoise，Arc 1600 村，Fresh Week 18–30 ans，ski hors-piste mi-temps（4 次嚮導越野滑雪）。</strong>6 晚四人房全包：食宿＋Vallée des Arcs 雪票＋雪具安全裝備，交通不含。總價 €852.53，訂金 €256 已付，尾款 €596.53 須於 2027-01-27 前付清，否則 UCPA 可取消。保險沒買。檔案號 254959/2609/SI/WEB。</p></div>
+      <div class="recommend"><div class="flag">本頁做法</div><p>比較表＋逐日細流＋風險對策：已確認的寫死，估計值標出來，待確認的集中在頁尾。</p></div>
+    </section>
+
+    <style>
+      .cmp{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+      .cmp th,.cmp td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}
+      .cmp th{background:var(--ink);color:#fff;font-size:12px}
+      .cmp td b{color:var(--teal)}
+      .cmp tr.pick td{background:#eef7f6}
+      .cmp .num{font-family:var(--mono);white-space:nowrap}
+      .cmp-note{font-size:12px;color:var(--muted);margin:10px 0 0}
+    </style>
+
+    <section id="transport">
+      <div class="section-head"><h2>交通｜機票＋上山</h2><p>去程要趕得上當天上山、回程只能搭晚上班機。機票價是 2026-12-10 實查 Duffel 即時價，含一件托運行李，訂的時候要重查。</p></div>
+      <div class="route-cards">
+        <article class="drive-card"><h3>去程已選｜easyJet U21534</h3><div class="big-time">SEN 14:15 → GVA 16:50<small>2/27 週六 · 直飛 1h35 · 含一件托運</small></div><ul><li>來回含托運 £157.46（配回程 U28492）</li><li>11:00 家裡出發，約 12:30 到 Southend</li><li>Bag drop 13:35 關，提早到機場</li></ul></article>
+        <article class="drive-card"><h3>回程已選｜easyJet U28492</h3><div class="big-time">GVA 19:05 → LGW 19:40<small>3/6 週六 · 直飛 1h35 · 含一件托運</small></div><ul><li>約 21:30 到家，比 Luton 回程早約 1.5 小時</li><li>14:30 從 Arc 1600 出發，約 17:30 到機場</li><li>Bag drop 18:25 關</li></ul></article>
+        <article class="drive-card"><h3>包車｜Ski-Lifts 私人小巴</h3><div class="big-time">£299 起／車・單程<small>1–8 人一車 · 六人來回約 £100／人</small></div><ul><li>日內瓦機場直達 UCPA 中心，約 2h45–3h</li><li>時間自己定，不用等別人</li><li>備案：Alps2Alps XL £374／車（8 人）</li></ul></article>
+      </div>
+
+      <div class="panel" style="margin-top:18px"><h3>去程 2/27（週六）｜倫敦 → 日內瓦，全部趕得上當天上山</h3>
+      <table class="cmp">
+        <tr><th>航班</th><th>起飛 → 抵達</th><th>含托運來回價*</th><th>到 Arc 1600</th><th>備註</th></tr>
+        <tr><td><b>easyJet U21532</b></td><td class="num">SEN 11:25 → 14:00</td><td class="num">£154.96</td><td>約 17:15</td><td>最早到，山上多半天</td></tr>
+        <tr class="pick"><td><b>easyJet U21534 ★已選</b></td><td class="num">SEN 14:15 → 16:50</td><td class="num">£144.96–157.46</td><td>約 20:15</td><td>配 Luton 回程 £144.96；配 Gatwick 回程 £157.46</td></tr>
+        <tr><td><b>easyJet U22545</b></td><td class="num">LTN 13:40 → 16:25</td><td class="num">£159.46</td><td>約 19:45</td><td>Luton 出發</td></tr>
+        <tr><td><b>easyJet U28497</b></td><td class="num">LGW 14:10 → 16:50</td><td class="num">£165.96</td><td>約 20:15</td><td>Gatwick 出發</td></tr>
+        <tr><td><b>easyJet U22547</b></td><td class="num">LTN 14:50 → 17:35</td><td class="num">£150.46</td><td>約 20:45</td><td>Luton 出發</td></tr>
+        <tr><td><b>easyJet U22553</b></td><td class="num">LTN 15:30 → 18:15</td><td class="num">£150.46</td><td>約 21:30</td><td>Luton 出發</td></tr>
+        <tr><td><b>SWISS LX2463</b></td><td class="num">LGW 15:15 → 17:55</td><td class="num">£218.90</td><td>約 21:00</td><td>含托運 Comfort 價，貴 £60＋</td></tr>
+        <tr><td><b>easyJet U28489</b></td><td class="num">LGW 15:30 → 18:10</td><td class="num">£159.96</td><td>約 21:15</td><td>Gatwick 出發</td></tr>
+        <tr><td><b>easyJet U28511</b></td><td class="num">LGW 16:15 → 18:55</td><td class="num">£160.46</td><td>約 22:00</td><td>到山上偏晚</td></tr>
+        <tr><td><b>easyJet U28507</b></td><td class="num">LGW 17:00 → 19:40</td><td class="num">£159.96</td><td>約 22:45</td><td>到山上很晚</td></tr>
+        <tr><td><b>easyJet U22551</b></td><td class="num">LTN 17:05 → 19:50</td><td class="num">£150.46</td><td>約 23:00</td><td>到山上很晚</td></tr>
+        <tr><td><b>easyJet U28871</b></td><td class="num">LGW 17:35 → 20:15</td><td class="num">£159.96</td><td>約 23:30</td><td>最晚可接受，半夜到</td></tr>
+      </table>
+      <p class="cmp-note">* 含托運來回價：去程配最便宜的回程（多半是 Luton 20:40 回程）；已選組合 SEN 14:15＋Gatwick 19:05 回程是 £157.46。LGW 20:00→22:30 那班到日內瓦太晚，當天上不了山，已排除。時間都是當地時間。</p></div>
+
+      <div class="panel" style="margin-top:18px"><h3>回程 3/6（週六）｜日內瓦 → 倫敦，晚上班機才趕得上</h3>
+      <table class="cmp">
+        <tr><th>航班</th><th>起飛 → 抵達</th><th>含托運來回價*</th><th>幾點離開 Arc 1600</th><th>到家</th></tr>
+        <tr><td><b>easyJet U22548</b></td><td class="num">GVA 18:20 → LTN 19:05</td><td class="num">£153.96</td><td>約 14:00</td><td>約 21:00</td></tr>
+        <tr class="pick"><td><b>easyJet U28492 ★已選</b></td><td class="num">GVA 19:05 → LGW 19:40</td><td class="num">£157.46</td><td>約 14:30</td><td>約 21:30</td></tr>
+        <tr><td><b>easyJet U22554</b></td><td class="num">GVA 19:00 → LTN 19:45</td><td class="num">£145.96</td><td>約 14:30</td><td>約 21:45</td></tr>
+        <tr><td><b>easyJet U22550</b></td><td class="num">GVA 19:45 → LTN 20:30</td><td class="num">£145.96</td><td>約 15:00</td><td>約 22:30</td></tr>
+        <tr><td><b>easyJet U28510</b></td><td class="num">GVA 19:50 → LGW 20:30</td><td class="num">£157.46</td><td>約 15:00</td><td>約 22:30</td></tr>
+        <tr><td><b>easyJet U28508</b></td><td class="num">GVA 20:30 → LGW 21:10</td><td class="num">£159.46</td><td>約 15:30</td><td>約 23:00</td></tr>
+        <tr><td><b>easyJet U22552</b></td><td class="num">GVA 20:40 → LTN 21:25</td><td class="num">£144.96</td><td>約 15:30</td><td>約 23:00</td></tr>
+        <tr><td><b>SWISS LX0358</b></td><td class="num">GVA 20:50 → LHR 21:25</td><td class="num">£218.90</td><td>約 15:30</td><td>約 23:00</td></tr>
+        <tr><td><b>easyJet U28870</b></td><td class="num">GVA 21:10 → LGW 21:45</td><td class="num">£158.96</td><td>約 16:00</td><td>約 23:30</td></tr>
+      </table>
+      <p class="cmp-note">* 含托運來回價：回程配去程 SEN 14:15。早上回程（07:00–12:55）全部趕不上：要凌晨 03:30–04:30 離開 Arc 1600，纜車 07:30 才開，半夜也沒包車下山。17:40 那班（U28498）bag drop 17:00 關，抓 3 小時車程太緊，不列入。</p></div>
+
+      <div class="panel" style="margin-top:18px"><h3>包車 vs 共享巴士｜六個人怎麼上山</h3>
+      <table class="cmp">
+        <tr><th></th><th>包車 Ski-Lifts 私人小巴 ★已選</th><th>共享 Ben's Bus</th><th>共享 Ski-Lifts</th><th>Altibus＋纜車</th></tr>
+        <tr><td><b>價格</b></td><td>£299 起／車・單程；六人來回約 <b>£100／人</b></td><td>£96／人・來回（單程 £51.50）</td><td>from £96.47／人（2 人以上）</td><td>€47＋纜車 €5／人</td></tr>
+        <tr><td><b>六人來回總價</b></td><td>約 £598</td><td>£576</td><td>約 £579</td><td>約 €312（≈£271）</td></tr>
+        <tr><td><b>時間</b></td><td>約 2h45–3h，直達</td><td>約 3h，直達</td><td>約 2h45，機場最多等 60 分鐘</td><td>約 2h45＋纜車 7 分鐘</td></tr>
+        <tr><td><b>下車點</b></td><td>UCPA 中心門口</td><td>UCPA 中心門口</td><td>可到門口（路況允許）</td><td>Bourg 車站，再轉纜車</td></tr>
+        <tr><td><b>彈性</b></td><td>時間自己定，不等別人</td><td>配合班次（訂票流程才顯示時間）</td><td>配合其他乘客</td><td>配合巴士班次＋纜車時間</td></tr>
+        <tr><td><b>人數上限</b></td><td>一車最多 <b>8 人</b>，六人坐得下，還能再加 2 人</td><td>按人頭，幾人都可以</td><td>按人頭，幾人都可以</td><td>按人頭，幾人都可以</td></tr>
+        <tr><td><b>行李</b></td><td>整車行李空間，六人雪具沒問題</td><td>每人一件行李額度內</td><td>每人一件行李額度內</td><td>自己搬上纜車</td></tr>
+      </table>
+      <p class="cmp-note">六個人包車只比共享貴約 £4／人，但不用等、不用配合班次、直達門口。超過 8 人就要換大車或拆兩輛。Altibus 最便宜但要自己轉纜車、拖行李，不適合第一天晚上到。</p></div>
+
+      <div class="split" style="margin-top:18px">
+        <div class="panel"><h3>上下山時間預估</h3>
+          <div class="rental-choice"><b>日內瓦機場 → Arc 1600（上山）</b><p>包車／共享巴士約 <b>2h45–3h</b>。週六是換房日，山路最塞，抓滿 3 小時。去程 16:50 落地，取行李約 30–40 分鐘，約 17:30 出發，<b>約 20:15–20:30 到</b>。</p></div>
+          <div class="rental-choice"><b>Arc 1600 → 日內瓦機場（下山）</b><p>同樣約 <b>2h45–3h</b>，回程抓 3 小時 buffer。19:05 的飛機，14:30 出發，約 17:30 到機場，bag drop 18:25 關。</p></div>
+          <div class="rental-choice"><b>Bourg-Saint-Maurice → Arc 1600</b><p>纜車 Arc-en-Ciel 只要 <b>7 分鐘</b>，車站步行 5 分鐘到纜車站；開車約 20–25 分鐘。纜車首班 07:30，末班上行 23:00（週五、六）／21:00（週日至週四）。</p></div>
+          <div class="rental-choice"><b>日內瓦機場 → Bourg</b><p>開車約 2h30。歐洲之星滑雪專列這兩個週末不開（去程只到 2/20、回程只到 2/28），火車＋纜車方案出局。</p></div>
+        </div>
+        <div class="panel"><h3>為什麼回程只能搭晚上班機</h3>
+          <ul class="checklist">
+            <li>Arc 1600 海拔 1,600m，下山到日內瓦要 2h45–3h</li>
+            <li>早上 07:00–12:55 的回程班機，要凌晨 03:30–04:30 出發，纜車 07:30 才開</li>
+            <li>包車半夜不跑，共享巴士早上也沒班</li>
+            <li>最晚可以 14:30 出發，趕 18:20 以後的班機</li>
+            <li>3/6 是週六換房日，下山車多，寧可早出發</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow">
+      <div class="section-head"><h2>逐日細流｜分秒版</h2><p>把轉乘與每天的節奏拆開。綠色為已確認；琥珀色為待確認，不可當作已確認班次。</p></div>
+      <div class="flow-note"><strong>讀法</strong><span>「雪天 buffer」是排程用的保守餘裕。待確認項目集中列在頁尾「待確認」，出發前依官方頁面再次核對。</span></div>
+      <div class="flow-grid">
+        <article class="flow-day full">
+          <div class="flow-head"><div class="flow-date">02.27<small>週六 · 倫敦 → Arc 1600</small></div><h3>出發日：飛日內瓦＋包車上山<br><span class="flow-status confirmed">機票已選・包車已選</span></h3></div>
+          <ol class="flow-list">
+            <li class="flow-item transit"><div class="flow-time">11:00–12:30</div><div class="flow-marker"></div><div class="flow-copy"><strong>家裡出發 → Southend 機場</strong><p>Holloway Road → King's Cross → Liverpool Street → 火車到 Southend Airport，約 1.5 小時。六個人各自從家裡出發，機場會合。</p></div></li>
+            <li class="flow-item"><div class="flow-time">12:30–13:35</div><div class="flow-marker"></div><div class="flow-copy"><strong>Southend 機場托運行李</strong><p>Bag drop 13:35 關；一件托運已含在機票價內。</p></div></li>
+            <li class="flow-item transit"><div class="flow-time">14:15–16:50</div><div class="flow-marker"></div><div class="flow-copy"><strong>easyJet U21534｜Southend → 日內瓦</strong><p>直飛 1h35。日內瓦比倫敦快 1 小時，落地是當地 16:50。</p></div></li>
+            <li class="flow-item"><div class="flow-time">16:50–17:30</div><div class="flow-marker"></div><div class="flow-copy"><strong>取行李＋包車會合</strong><p>取行李約 30–40 分鐘；Ski-Lifts 包車在機場接，時間自己定。</p></div></li>
+            <li class="flow-item drive"><div class="flow-time">17:30–20:30</div><div class="flow-marker"></div><div class="flow-copy"><strong>包車上山｜日內瓦 → Arc 1600</strong><p>約 2h45–3h，週六換房日車多，抓滿 3 小時。直達 UCPA 中心門口。</p></div></li>
+            <li class="flow-item"><div class="flow-time">約 20:15–20:30</div><div class="flow-marker"></div><div class="flow-copy"><strong>到 UCPA 中心入住</strong><p>加住晚（arrivée veille）接待時間 18:00–19:30，晚餐供到 20:30——<span class="buffer">到達時間剛好壓線，建議先跟 UCPA 說會晚到，或在日內瓦機場先買點吃的</span>。四人房，行李放好就休息，隔天 08:30 正式報到。</p></div></li>
+          </ol>
+          <div class="flow-sources">來源：Duffel 即時價 2026-12-10 · Ski-Lifts 包車頁 · UCPA 官方行程</div>
+        </article>
+
+        <article class="flow-day full">
+          <div class="flow-head"><div class="flow-date">02.28–03.05<small>週日–週五 · Arc 1600</small></div><h3>滑雪週：UCPA 行程＋自由滑雪<br><span class="flow-status confirmed">UCPA 已訂</span></h3></div>
+          <ol class="flow-list">
+            <li class="flow-item"><div class="flow-time">2/28 08:30</div><div class="flow-marker"></div><div class="flow-copy"><strong>正式報到＋領雪具雪票</strong><p>早餐 08:30–10:00，領雪具（雙板、雪靴、雪杖）＋Vallée des Arcs 雪票，行李放保管室。UCPA 建議 13:00 前到，開始自由滑雪。晚上 staff 說明會：分組、集合時間、每週重點。</p></div></li>
+            <li class="flow-item"><div class="flow-time">3/1 週一</div><div class="flow-marker"></div><div class="flow-copy"><strong>程度檢查＋DVA 安全訓練</strong><p>教練在雪道與雪道邊檢查程度、調整技術；第一次接觸安全裝備（DVA 雪崩信標、鏟子、探針）的使用方法。</p></div></li>
+            <li class="flow-item"><div class="flow-time">3/2 週二</div><div class="flow-marker"></div><div class="flow-copy"><strong>雪道＋近郊越野</strong><p>技術精進、越野滑雪團體移動概念、搜尋練習。開始進粉雪。</p></div></li>
+            <li class="flow-item"><div class="flow-time">3/3–3/5</div><div class="flow-marker"></div><div class="flow-copy"><strong>4 次嚮導越野滑雪（週一至週五共 4–5 次）</strong><p>每次半天（上午或下午一場），或整天出遊。路線在 Villaroger 到 Peisey-Nancroix 之間，經 Arc 1600、1800、2000。教練帶隊、人數上限 9–10 人，共 12 小時指導。沒課的半天自由滑雪。</p></div></li>
+            <li class="flow-item"><div class="flow-time">每天晚上</div><div class="flow-marker"></div><div class="flow-copy"><strong>UCPA 晚餐＋晚間活動</strong><p>全包晚餐；Fresh Week 晚間有 ice breaking、挑戰賽、escape game、酒吧遊戲、DJ 之夜。越野課的 4–5 次集中在週一至週五，確切哪天上課以現場安排為準。</p></div></li>
+          </ol>
+          <div class="flow-sources">來源：<a href="https://recette.front.ucpa.com/sejour/sfaarcn48-decouverte-du-ski-hors-piste-mi-temps-vacances" target="_blank" rel="noopener">UCPA 官方：Découverte du ski hors-piste Mi-temps</a> · <a href="https://recette.front.ucpa.com/sejour/36658-fresh-fresh-week-18-30-ans-ski-vacances" target="_blank" rel="noopener">UCPA 官方：Fresh Week 18-30 ans</a>（確切分組與集合時間以現場 staff 說明為準）</div>
+        </article>
+
+        <article class="flow-day full">
+          <div class="flow-head"><div class="flow-date">03.06<small>週六 · Arc 1600 → 倫敦</small></div><h3>回程日：退房、包車下山、飛 Gatwick<br><span class="flow-status">雪票當天待確認</span></h3></div>
+          <ol class="flow-list">
+            <li class="flow-item"><div class="flow-time">早上</div><div class="flow-marker"></div><div class="flow-copy"><strong>退房＋早餐</strong><p>UCPA 房間週六退房；雪票是否含 3/6 當天待確認，含的話早上還能滑一會，不含就整理行李。</p></div></li>
+            <li class="flow-item"><div class="flow-time">中午</div><div class="flow-marker"></div><div class="flow-copy"><strong>午餐＋最後整理</strong><p>全包午餐（如 UCPA 供到週六午餐）；行李集中，包車 14:30 出發。</p></div></li>
+            <li class="flow-item drive"><div class="flow-time">14:30–17:30</div><div class="flow-marker"></div><div class="flow-copy"><strong>包車下山｜Arc 1600 → 日內瓦機場</strong><p>約 2h45–3h，週六換房日車多，抓滿 3 小時。</p></div></li>
+            <li class="flow-item transit"><div class="flow-time">19:05–19:40</div><div class="flow-marker"></div><div class="flow-copy"><strong>easyJet U28492｜日內瓦 → Gatwick</strong><p>直飛 1h35。Bag drop 18:25 關。</p></div></li>
+            <li class="flow-item"><div class="flow-time">約 21:30</div><div class="flow-marker"></div><div class="flow-copy"><strong>到家</strong><p>Thameslink Gatwick → St Pancras，轉地鐵回家。23:00 Monthly Chat 從家裡上線，趕得上。</p></div></li>
+          </ol>
+          <div class="flow-sources">來源：Duffel 即時價 2026-12-10 · UCPA 官方行程</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="days">
+      <div class="section-head"><h2>每日行程</h2><p>用篩選器只看滑雪或交通。雪場資訊與該玩的東西附在滑雪週卡片內。</p></div>
+      <div class="filters" role="group" aria-label="行程篩選"><button class="active" data-filter="all">全部</button><button data-filter="ski">滑雪</button><button data-filter="drive">交通</button></div>
+      <div class="days">
+        <article class="day" data-cat="drive"><div class="date-block"><div class="dow">SAT</div><strong>02.27</strong><span>倫敦 → Arc 1600</span></div><div class="day-content"><div class="day-title"><h3>出發日：飛＋包車上山</h3><span class="pill drive">交通日</span></div><div class="slots"><div class="slot"><time>11:00</time><p>家裡出發，火車到 Southend 機場。</p></div><div class="slot"><time>14:15–16:50</time><p>easyJet U21534 Southend → 日內瓦。</p></div><div class="slot"><time>17:30–20:30</time><p>包車上山，約 2h45–3h，直達 UCPA 中心。</p></div><div class="slot"><time>約 20:30</time><p>入住。晚餐供到 20:30，剛好壓線——先跟 UCPA 說會晚到。</p></div></div></div></article>
+        <article class="day" data-cat="ski"><div class="date-block"><div class="dow">SUN–FRI</div><strong>02.28–03.05</strong><span>Arc 1600</span></div><div class="day-content"><div class="day-title"><h3>滑雪週：UCPA 行程＋自由滑雪</h3><span class="pill">SKI BLOCK</span></div><div class="slots"><div class="slot"><time>2/28</time><p>08:30 正式報到，領雪具＋雪票，晚上分組說明會。</p></div><div class="slot"><time>3/1–3/5</time><p>4 次嚮導越野滑雪（週一至週五共 4–5 次），每次半天或整天出遊；沒課的半天自由滑雪。路線在 Villaroger 到 Peisey-Nancroix 之間，經 Arc 1600、1800、2000。</p></div><div class="slot"><time>每天晚上</time><p>UCPA 全包晚餐＋晚間活動（ice breaking、挑戰賽、DJ 之夜）。</p></div></div><div class="place-guide" style="margin-top:16px"><div class="guide-row"><b>雪場</b><p>Les Arcs 海拔 1,200–3,226m（Aiguille Rouge 山頂）；Paradiski 連 La Plagne 共 425km 雪道。UCPA 在 Arc 1600 村邊，搭村內巴士可到 1600–2000 各站。</p></div><div class="guide-row"><b>該玩</b><p>越野課之外：Aiguille Rouge 山頂展望、Arc 2000 開闊碗狀雪區、Villaroger 樹林道。雪況好可走 Vanoise Express 纜車去 La Plagne 那邊（雪票是 Vallée des Arcs，需確認是否含 Paradiski）。</p></div><div class="guide-row"><b>該看</b><p>Arc 1600 是 Les Arcs 最早的村（1968 年，建築師 Charlotte Perriand 參與規劃），現代主義山村；山頂看 Mont Blanc（天氣好時）。</p></div><div class="guide-row"><b>該吃</b><p>UCPA 全包三餐，評價一向很好；山上午餐可在山上餐廳吃，晚上回 UCPA 吃。村裡餐廳不多，UCPA 就是主力。</p></div><div class="guide-row"><b>課程</b><p>4 次嚮導越野滑雪，教練帶隊、上限 9–10 人、共 12 小時；含 DVA 安全訓練（雪崩信標、鏟子、探針）與粉雪技術。</p></div><div class="guide-row"><b>不滑雪</b><p>Arc 1600 村內散步、泳池／健身（UCPA 中心內有設施，依現場為準）、Bourg-Saint-Maurice 小鎮（纜車 7 分鐘下山）。</p></div><div class="guide-row wide"><a class="source-link" href="https://www.lesarcs.com/" target="_blank" rel="noopener">官方：Les Arcs</a>　<a class="source-link" href="https://www.paradiski.com/" target="_blank" rel="noopener">官方：Paradiski 雪道圖</a></div></div></div></article>
+        <article class="day" data-cat="drive"><div class="date-block"><div class="dow">SAT</div><strong>03.06</strong><span>Arc 1600 → 倫敦</span></div><div class="day-content"><div class="day-title"><h3>回程日：退房、包車下山、飛 Gatwick</h3><span class="pill drive">交通日</span></div><div class="slots"><div class="slot"><time>早上</time><p>退房＋早餐。雪票是否含 3/6 當天待確認。</p></div><div class="slot"><time>14:30–17:30</time><p>包車下山到日內瓦機場，約 2h45–3h。</p></div><div class="slot"><time>19:05–19:40</time><p>easyJet U28492 日內瓦 → Gatwick。</p></div><div class="slot"><time>約 21:30</time><p>到家。23:00 Monthly Chat 從家裡上線。</p></div></div></div></article>
+      </div>
+    </section>
+
+    <section id="ucpa">
+      <div class="section-head"><h2>UCPA 官方行程</h2><p>以下逐字整理自 UCPA 官網的兩個行程頁，加上別人去過的紀錄。確切分組與集合時間以現場 staff 說明為準。</p></div>
+      <div class="split">
+        <div class="panel"><h3>官方行程｜Découverte du ski hors-piste Mi-temps</h3>
+          <div class="rental-choice"><b>包含</b><p>住宿＋全包餐食；Les Arcs 雪票（用到行程最後一天）；越野滑雪雪具；安全裝備（DVA 雪崩信標、鏟子、探針、背包）；DVA 安全訓練；每組最多 9–10 人；教練 12 小時、4–5 次課。</p></div>
+          <div class="rental-choice"><b>不包含</b><p>交通、個人裝備、額外保險。Fresh Week 另含雪靴（雙板、雪靴、雪杖都包），Vallée des Arcs 雪票用到行程結束。</p></div>
+          <div class="rental-choice"><b>抵達日（週日）</b><p>08:30 起接待，早餐 08:30–10:00，行李放保管室，當天就領雪具＋雪票。UCPA 建議 13:00 前到，開始自由滑雪。晚上 staff 說明會：分組、集合時間、每週重點。加住前一晚（arrivée veille）：週六 18:00–19:30 接待，晚餐供到 20:30。</p></div>
+          <div class="rental-choice"><b>週一至週五</b><p>4–5 次課：每天上午一場＋下午一場，或整天出遊。週一：雪道＋雪道邊程度檢查、技術調整、DVA 安全訓練。週二：雪道＋近郊越野、技術精進、越野團體移動、搜尋練習。之後進粉雪路線（Villaroger 到 Peisey-Nancroix，經 Arc 1600、1800、2000）。</p></div>
+          <div class="rental-choice"><b>程度要求</b><p>要有越野滑雪經驗、能在粉雪滑行、走過路線。Fresh Week 本身是「除初學者外各程度」，純新手請去「Apprendre le ski」班。</p></div>
+          <div><a class="source-link" href="https://recette.front.ucpa.com/sejour/sfaarcn48-decouverte-du-ski-hors-piste-mi-temps-vacances" target="_blank" rel="noopener">UCPA 官方：Découverte du ski hors-piste Mi-temps</a>　<a class="source-link" href="https://recette.front.ucpa.com/sejour/36658-fresh-fresh-week-18-30-ans-ski-vacances" target="_blank" rel="noopener">UCPA 官方：Fresh Week 18-30 ans</a></div>
+        </div>
+        <div class="panel"><h3>別人去過的紀錄</h3>
+          <div class="rental-choice"><b>Pretty Packed｜Les Arcs 越野課一週（2020 年 3 月）</b><p>第一天自由滑雪適應寬粉雪板；週一課一開始就是黑道非壓雪道，教練直接帶進越野；兩組初學越野班依程度重分；樹林、平坦粉雪區、30cm 新雪；下午練雪崩救援（鏟子、探針、信標）；有段路要走路通過雪崩高風險狹窄橫切，要拉開距離。</p></div>
+          <div class="rental-choice"><b>Ulysses Trust｜UCPA Les Arcs 軍校滑雪團</b><p>Day 1：裝備熟悉、天氣簡報、雪崩原理與安全裝備；Day 2：第一班纜車上山、Arcs 2000、Arcs 1800 午餐；Day 3：貼皮、kick-turn、越野滑雪、雪崩救援演練；Day 4：從 UCPA 中心出發 ski tour，爬升 500m 穿過林道。</p></div>
+          <div class="rental-choice"><b>SnowHeads 論壇｜UCPA Les Arcs 住過的人</b><p>「Les Arcs 的 UCPA 是我住過的三間裡最好的一間，房間小但實用，食物非常棒；大多是法國人，但很多外國人；晚上有很多活動。」另一個提醒：<b>一定要自己帶毛巾</b>，UCPA 不提供。中心在 1600 村邊，搭 1600–2000 村巴士可到。</p></div>
+          <div><a class="source-link" href="https://pretty-packed.com/one-week-before-crazy/" target="_blank" rel="noopener">Pretty Packed：Les Arcs 越野課一週</a>　<a class="source-link" href="https://www.ulyssestrust.co.uk/2023/northern-frozen-piste-23-2023/" target="_blank" rel="noopener">Ulysses Trust：UCPA Les Arcs 逐日紀錄</a>　<a class="source-link" href="https://snowheads.com/ski-forum/viewtopic.php?t=86764" target="_blank" rel="noopener">SnowHeads：UCPA Les Arcs 討論</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packing">
+      <div class="section-head"><h2>打包｜行李建議</h2><p>UCPA 全包食宿＋雪具，行李比自助滑雪輕很多。機票含一件托運，雪具不用自己帶。</p></div>
+      <div class="split">
+        <div class="panel"><h3>必帶</h3><ul class="checklist">
+          <li>護照、GHIC（歐洲醫保卡）、旅遊保險文件、UCPA 確認信（檔案號 254959/2609/SI/WEB）</li>
+          <li>毛巾——UCPA 不提供，一定要自己帶</li>
+          <li>雪衣外套、雪褲（防水透氣，備用更好）</li>
+          <li>內層 2–3 件（排汗）、中層抓絨／羽絨、滑雪襪 3 雙</li>
+          <li>手套多帶一副（濕了有得換）、脖圍、毛帽、太陽眼鏡</li>
+          <li>安全帽（自己帶或現場確認 UCPA 是否提供）</li>
+          <li>防曬 SPF 50＋護唇膏（高海拔紫外線強）</li>
+          <li>晚上便服 2–3 套（UCPA 晚餐＋晚間活動穿）、拖鞋</li>
+          <li>盥洗用品、個人藥品、充電線、行動電源、歐規轉接頭</li>
+        </ul></div>
+        <div class="panel"><h3>UCPA 有提供，不用帶</h3><ul class="checklist">
+          <li>雙板、雪靴、雪杖（Fresh Week 雪具包全含）</li>
+          <li>安全裝備：DVA 雪崩信標、鏟子、探針、背包</li>
+          <li>雪票（Vallée des Arcs，用到行程結束）</li>
+          <li>三餐（全包，評價很好）</li>
+        </ul>
+        <div class="warning"><strong>雪板族注意：</strong>UCPA 這堂是 ski（雙板）越野課，雪具包給的是雙板。平常滑 snowboard 的人，這週要換雙板上課；想滑雪板就得自備或現場租，UCPA 雪票一樣可用。</div>
+        <div class="warning" style="margin-top:12px"><strong>第一天晚上：</strong>到 UCPA 約 20:30，晚餐供到 20:30。怕趕不上就在日內瓦機場先買三明治，或跟 UCPA 說會晚到。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="beginner">
+      <div class="section-head"><h2>新手指南｜ski / snowboard</h2><p>這堂越野課不是給純新手的。先誠實量程度，再決定怎麼玩。</p></div>
+      <div class="split">
+        <div class="panel"><h3>先量程度：這堂課要什麼水平</h3>
+          <div class="rental-choice"><b>UCPA 官方要求</b><p>要有越野滑雪經驗、能在粉雪滑行、走過路線。Fresh Week 是「除初學者外各程度」——會滑雪道、能平行式轉彎是底線，紅道自如再來上越野課。</p></div>
+          <div class="rental-choice"><b>純新手怎麼辦</b><p>不要直接報越野課。先報 UCPA「Apprendre le ski」學滑雪班，或在 Arc 1600 找滑雪學校上半天課。</p></div>
+          <div class="rental-choice"><b>週一程度檢查</b><p>教練第一天會在雪道檢查程度、重分組。程度落差太大會被分到不同組，不用硬撐。</p></div>
+        </div>
+        <div class="panel"><h3>Ski 新手</h3><ul class="checklist">
+          <li>上課，不要自學：姿勢錯了越野更危險</li>
+          <li>雪靴合腳最重要：太鬆控不住板，太緊腳痛</li>
+          <li>先練雪道平行式轉彎＋控速，再碰粉雪</li>
+          <li>粉雪要領：重心稍後、板子放平、不要用刃硬切</li>
+          <li>跌倒不要用手撐地，手腕最容易受傷</li>
+          <li>跟著教練的線走，不要自己開新線</li>
+        </ul></div>
+      </div>
+      <div class="split" style="margin-top:18px">
+        <div class="panel"><h3>Snowboard 新手</h3><ul class="checklist">
+          <li>先學 heel edge／toe edge 落葉飄，再學轉彎</li>
+          <li>護臀＋護腕是新手標配，跌坐是家常便飯</li>
+          <li>坐著穿板、站起來再出發，不要在斜坡上硬站</li>
+          <li>視線看要去的方向，不要一直盯著板頭</li>
+          <li>纜車下車要練：單腳滑行、不要急著轉彎</li>
+          <li>粉雪要板頭翹一點、重心放後腳，速度要夠才浮得起來</li>
+        </ul></div>
+        <div class="panel"><h3>共同安全守則</h3><ul class="checklist">
+          <li>頭盔必戴，越野課也一樣</li>
+          <li>永遠不要單獨滑越野，一定要結伴＋帶 DVA</li>
+          <li>出發前聽天氣＋雪崩簡報，尊重封閉區域</li>
+          <li>粉雪很耗體力，累了就回雪道，不要硬撐</li>
+          <li>手機充飽電、記住 UCPA 緊急聯絡方式</li>
+          <li>保險要含越野滑雪＋直升機救援（一般旅平險未必含）</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section id="training">
+      <div class="section-head"><h2>行前訓練｜2/27 前的練習建議</h2><p>現在 12 月中，到 2/27 約 11 週。目標是腿力、核心、平衡、有氧，配合現有每週三次重訓，不用另開一套課表。</p></div>
+      <div class="split">
+        <div class="panel"><h3>每週 2–3 次，每次 20–30 分鐘</h3>
+          <div class="rental-choice"><b>腿力（滑雪最吃）</b><p>深蹲、弓步蹲、保加利亞分腿蹲、靠牆蹲（wall sit）60–90 秒。滑雪姿勢是半蹲維持，靠牆蹲最直接。</p></div>
+          <div class="rental-choice"><b>核心</b><p>側棒式、死蟲式、農夫走路。轉彎靠核心帶動，不是靠手臂。</p></div>
+          <div class="rental-choice"><b>平衡</b><p>單腿站立（閉眼進階）、單腿硬舉、平衡板。粉雪最吃平衡，單腿練最有效。</p></div>
+          <div class="rental-choice"><b>有氧</b><p>騎車通勤已算有氧；加一週一次 30 分鐘 Zone 2（慢跑／騎車／划船機），高海拔滑雪心肺負擔大。</p></div>
+        </div>
+        <div class="panel"><h3>時間表</h3>
+          <div class="rental-choice"><b>12 月中–1 月中（打底 5 週）</b><p>把上面的動作加進現有重訓課表，每週 2 次即可，重量中等、動作品質優先。</p></div>
+          <div class="rental-choice"><b>1 月中–2 月中（加強 4 週）</b><p>靠牆蹲加到 90 秒、弓步蹲加重、單腿平衡加閉眼；有氧加到每週 2 次。</p></div>
+          <div class="rental-choice"><b>2/20–2/27（減量一週）</b><p>重量減半、只做輕量活動，讓肌肉恢復，出發時狀態最好。不要在出發前一週練到痠痛。</p></div>
+          <div class="rental-choice"><b>高海拔提醒</b><p>Arc 1600 住宿，滑到 3,226m。第一天放慢節奏、多喝水、不要喝太多酒；頭痛或睡不好就放慢，不要硬滑。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tbd">
+      <div class="section-head"><h2>待確認</h2><p>以下項目尚未定案，網站不把牠們寫成已確認；出發前依官方頁面再次核對。</p></div>
+      <div class="open-q"><h3>仍待查實，不要當成已確認</h3><ul><li>包車確切報價：Ski-Lifts 週六旺季價是「£299 起」，下單時才確定；備案 Alps2Alps XL £374／車</li><li>機票重查：Duffel 即時價 2026-12-10 查的，訂的時候要重查；六個人是否同班機也未確認</li><li>2/27 晚餐：到 UCPA 約 20:30，晚餐供到 20:30，剛好壓線——先跟 UCPA 說會晚到</li><li>雪票範圍：Vallée des Arcs 是否含 Paradiski（去 La Plagne 那邊），以及 3/6 當天是否還能用</li><li>UCPA 尾款 €596.53 於 2027-01-27 前付清，否則 UCPA 可取消</li><li>保險：沒買 Assur'vacances；一般旅平險未必含越野滑雪＋直升機救援，要另外確認</li><li>安全帽：UCPA 是否提供，還是要自備</li><li>3/6 23:00 Monthly Chat：回家約 21:30，從家裡上線，趕得上</li></ul><div style="margin-top:14px"><span class="source">機票查證 2026-12-10</span><span class="source">UCPA 官方行程 2026-12-10</span><span class="source">尾款期限 2027-01-27</span></div></div>
+    </section>
+  </main>
+  <footer>行程定案 2026-12-10；票價與班次以官方頁面為準，待確認項目請在出發前依官方頁面再次核對。</footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const days = document.querySelectorAll('.day');
+    filterButtons.forEach(btn => btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active')); btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      days.forEach(day => day.classList.toggle('hidden', filter !== 'all' && !day.dataset.cat.split(' ').includes(filter)));
+    }));
+  </script>
+</body>
+</html>
