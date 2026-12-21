@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<title>倫敦漫遊 · 迎賓手冊</title>
+<style>
+:root{
+  --ivory:#FAF6EE; --paper:#FFFDF8; --ink:#1E2B23; --muted:#4E5D53;
+  --green:#2F4A3C; --green-deep:#22382C; --sage:#8AA392;
+  --line:rgba(30,43,35,.14); --line2:rgba(30,43,35,.34);
+  --bronze:#7A5E2E; --brick:#9C4A38; --soft:#EAF0E6; --sand:#F1E9DA; --sand-deep:#E7DCC6;
+  --shadow-hover:0 10px 28px rgba(30,43,35,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:#FAF6EE;color-scheme:light}
+#welcome{background:var(--ivory)}
+#london{background:var(--paper)}
+body{font-family:"Inter","Noto Sans TC","PingFang TC",system-ui,sans-serif;font-weight:400;font-size:17px;letter-spacing:.02em;background:var(--ivory);color:var(--ink);line-height:1.75;padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond","Noto Serif TC","Songti TC",serif;font-weight:600}
+button{font:inherit;color:inherit}
+a{color:var(--green)}
+::selection{background:#DCE6D8}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+.eyebrow,.hero .place,.detail .room,.card .zone-line,.map-list .z{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--bronze)}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:1000;background:rgba(255,253,248,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:14px 22px}
+.logo{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.28rem;letter-spacing:.14em;color:var(--green);text-decoration:none;white-space:nowrap}
+.logo .seal{display:inline-block;width:7px;height:7px;background:var(--brick);margin-left:9px;vertical-align:2px}
+.logo small{display:block;font-family:"Inter","Noto Sans TC",sans-serif;font-size:10.5px;letter-spacing:.14em;color:var(--muted);font-weight:500;line-height:1.5}
+.switch{display:flex;gap:2px;margin-left:auto;border:1px solid var(--line2);border-radius:3px;padding:3px;background:var(--paper)}
+.switch a{padding:7px 20px;border-radius:2px;text-decoration:none;color:var(--muted);font-size:.95rem;letter-spacing:.1em;font-weight:500;transition:background .3s,color .3s;white-space:nowrap}
+.switch a.active{background:var(--sand);color:var(--green);box-shadow:inset 0 -2px 0 var(--bronze)}
+.langbtn{border:none;background:none;cursor:pointer;letter-spacing:.14em;font-size:.92rem;font-weight:500;color:var(--green);padding:8px 4px;border-bottom:1px solid transparent;transition:border-color .25s}
+.langbtn:hover{border-color:var(--bronze)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;max-width:1120px;margin:0 auto;padding:92px 22px 52px;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-130px;top:-60px;width:430px;height:430px;border:1px solid var(--line2);border-radius:50%;opacity:.45;transform:translateY(var(--parallax,0px));pointer-events:none}
+.hero::after{content:"";position:absolute;right:-40px;top:30px;width:250px;height:250px;border:1px solid var(--line);border-radius:50%;opacity:.8;transform:translateY(calc(var(--parallax,0px)*.55));pointer-events:none}
+.hero h1{font-size:clamp(2.4rem,5.6vw,3.9rem);line-height:1.22;color:var(--ink);margin:20px 0 18px;max-width:15em;position:relative;z-index:1}
+.hero .lede{max-width:640px;color:#31413A;font-size:1.06rem;position:relative;z-index:1}
+.hero-meta{display:flex;flex-wrap:wrap;margin-top:42px;border-top:1px solid var(--line2);position:relative;z-index:1}
+.hero-meta div{padding:16px 34px 4px 0;margin-right:34px}
+.hero-meta span{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--muted);font-weight:500;text-transform:uppercase}
+.hero-meta b{font-family:"Cormorant Garamond","Noto Serif TC",serif;font-weight:600;font-size:1.12rem;color:var(--green)}
+.notice{max-width:1120px;margin:10px auto 0;padding:0 22px}
+.notice p{border-top:1px solid var(--line);padding-top:16px;color:#31413A;font-size:1rem;max-width:760px}
+.notice b{color:var(--green);font-weight:500;letter-spacing:.12em}
+.notice b::before{content:"";display:inline-block;width:7px;height:7px;background:var(--brick);transform:rotate(45deg);margin-right:12px;vertical-align:1px}
+
+/* ---------- sections ---------- */
+section{max-width:1120px;margin:0 auto;padding:76px 22px 8px}
+.sec-head{display:flex;align-items:baseline;gap:22px;border-bottom:1px solid var(--line2);padding-bottom:16px;margin-bottom:16px}
+.sec-head .no{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--bronze);font-size:1.1rem;white-space:nowrap}
+section h2{color:var(--ink);font-size:clamp(1.65rem,3.4vw,2.2rem);letter-spacing:.05em}
+.hint{color:#3C4C42;font-size:1.02rem;max-width:680px}
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.notes-grid .note:nth-child(2),.circles .circle:nth-child(2),.rec-grid .rec:nth-child(2){transition-delay:.06s}
+.notes-grid .note:nth-child(3),.circles .circle:nth-child(3){transition-delay:.12s}
+.notes-grid .note:nth-child(4),.circles .circle:nth-child(4){transition-delay:.18s}
+
+/* ---------- controls ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px 26px;margin:22px 0 6px}
+.chip{border:none;background:none;cursor:pointer;padding:8px 2px;font-size:1rem;letter-spacing:.08em;color:var(--muted);font-weight:500;position:relative;transition:color .25s}
+.chip::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--green);transition:right .3s cubic-bezier(.22,1,.36,1)}
+.chip:hover{color:var(--green)}
+.chip.active{color:var(--green)}
+.chip.active::after{right:0}
+.chip.toggle.active{color:var(--bronze)}
+.chip.toggle.active::after{background:var(--bronze)}
+.search{width:100%;max-width:520px;padding:12px 2px;border:none;border-bottom:1px solid var(--line2);background:transparent;font-size:1rem;font-family:inherit;font-weight:400;letter-spacing:.02em;color:var(--ink);margin-top:14px;transition:border-color .25s;border-radius:0}
+.search:focus{outline:none;border-color:var(--green)}
+.search::placeholder{color:#68776C;letter-spacing:.04em}
+
+/* ---------- floor plan (welcome handbook) ---------- */
+.plan-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:38px;align-items:start;margin-top:26px}
+.planwrap{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+.planwrap svg{display:block;width:100%;height:auto;border-radius:4px}
+.room-shape{transition:fill .3s ease}
+.room-shape.hl{fill:#DFEBDC}
+.room-label{font-family:"Cormorant Garamond","Noto Serif TC",serif;letter-spacing:.28em}
+.hotspot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:none;background:transparent;color:var(--green);font-family:"Cormorant Garamond",serif;font-weight:600;font-size:.85rem;cursor:pointer;display:grid;place-items:center;z-index:2;padding:0;transition:color .25s,opacity .25s}
+.hotspot::after{content:"";position:absolute;left:50%;top:50%;width:29px;height:29px;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid var(--green);background:rgba(255,253,248,.97);z-index:-1;transition:background .25s,border-color .25s}
+.hotspot::before{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--sage);opacity:0;transition:opacity .25s}
+.hotspot:hover,.hotspot:focus-visible,.hotspot.active{color:var(--green)}
+.hotspot:hover::after,.hotspot:focus-visible::after,.hotspot.active::after{background:var(--sand);border-color:var(--bronze)}
+.hotspot:hover::before,.hotspot.active::before{opacity:1}
+.hotspot .tip{position:absolute;bottom:calc(50% + 24px);left:50%;transform:translate(-50%,4px);background:var(--paper);color:var(--ink);border:1px solid var(--line2);box-shadow:var(--shadow-hover);font-family:"Inter","Noto Sans TC",sans-serif;font-size:.85rem;font-weight:500;letter-spacing:.08em;padding:5px 12px;border-radius:2px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.hotspot:hover .tip,.hotspot:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+.hotspot.dim{opacity:.2}
+.detail{border-top:1px solid var(--green);padding-top:22px;min-height:210px;scroll-margin-top:88px}
+section[id],#welcome,#london{scroll-margin-top:72px}
+.detail h3{color:var(--ink);font-size:1.55rem;line-height:1.4;margin:10px 0 12px}
+.detail p{color:#31413A;font-size:1.04rem}
+.detail .idx{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--bronze);font-size:.95rem;letter-spacing:.05em}
+.detail-inner{animation:detailIn .3s cubic-bezier(.22,1,.36,1)}
+@keyframes detailIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.furn-list{margin-top:30px;border-top:1px solid var(--line)}
+.furn{display:flex;align-items:baseline;gap:18px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:15px 6px;cursor:pointer;transition:background .25s,padding-left .3s}
+.furn:hover{background:var(--paper);padding-left:14px}
+.furn .n{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--bronze);min-width:30px}
+.furn b{font-family:"Noto Serif TC",serif;font-weight:600;color:var(--ink);letter-spacing:.04em}
+.furn span{margin-left:auto;color:var(--muted);font-size:.9rem;letter-spacing:.1em;font-weight:500;white-space:nowrap}
+.furn.active{background:var(--soft)}
+.furn.active b{color:var(--green)}
+
+/* ---------- notes / checklist ---------- */
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 44px;margin-top:18px}
+.note{border-bottom:1px solid var(--line);padding:22px 2px}
+.note h3{color:var(--ink);font-size:1.18rem;letter-spacing:.08em;margin-bottom:6px}
+.note p{font-size:1rem;color:#31413A}
+.note label{display:flex;gap:14px;cursor:pointer;align-items:flex-start}
+.note input{appearance:none;-webkit-appearance:none;width:19px;height:19px;flex:none;margin-top:6px;border:1px solid var(--line2);border-radius:2px;background:var(--paper);cursor:pointer;position:relative;transition:background .25s,border-color .25s}
+.note input:checked{background:var(--soft);border-color:var(--green)}
+.note input:checked::after{content:"";position:absolute;inset:5px;border-radius:1px;background:var(--green)}
+.note.done h3,.note.done p{opacity:.45}
+.note.done h3{text-decoration:line-through;text-decoration-thickness:1px}
+.progress{height:1px;background:var(--line);margin:26px 0 8px;position:relative}
+.progress i{display:block;height:1px;background:var(--bronze);width:0;transition:width .3s cubic-bezier(.22,1,.36,1)}
+.progress-label{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:500}
+
+/* ---------- london: editorial ---------- */
+#london .hero{padding-top:112px}
+#london .hero h1{font-size:clamp(2.9rem,7.5vw,5.2rem);line-height:1.14;letter-spacing:.01em}
+#london .hero .lede{max-width:680px}
+#london section h2{font-size:clamp(1.9rem,4vw,2.6rem)}
+#london .sec-head .no{font-style:normal;font-weight:600;font-size:1.35rem}
+#london .hint{max-width:680px}
+
+/* ---------- circles ---------- */
+.circles{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.circle{background:none;border:none;border-right:1px solid var(--line);text-align:left;padding:30px 24px 34px;cursor:pointer;position:relative;transition:background .3s}
+.circle:last-child{border-right:none}
+.circle:hover{background:var(--ivory)}
+.circle .ring{width:64px;height:64px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;margin-bottom:20px;position:relative;transition:border-color .3s}
+.circle .ring::after{content:"";position:absolute;border:1px solid var(--line);border-radius:50%}
+.circle[data-zone="walk"] .ring::after{inset:22px}
+.circle[data-zone="m15"] .ring::after{inset:15px}
+.circle[data-zone="m30"] .ring::after{inset:8px}
+.circle[data-zone="day"] .ring::after{inset:2px}
+.circle .ring i{width:5px;height:5px;border-radius:50%;background:var(--bronze);z-index:1}
+.circle h3{color:var(--ink);font-size:1.28rem;letter-spacing:.1em}
+.circle p{color:#3C4C42;font-size:.97rem;margin-top:6px}
+.circle .count{font-family:"Cormorant Garamond","Noto Serif TC",serif;font-style:italic;font-weight:600;font-size:1.02rem;color:var(--bronze);margin-top:14px;display:block}
+.circle.active{background:var(--sand);box-shadow:inset 0 3px 0 var(--bronze)}
+.circle.active h3{color:var(--green)}
+.circle.active p{color:#31413A}
+.circle.active .count{color:var(--bronze)}
+.circle.active .ring{border-color:var(--bronze)}
+.circle.active .ring::after{border-color:var(--sage)}
+
+/* ---------- place entries (editorial, staggered) ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 56px;margin-top:20px;transition:opacity .24s ease,transform .24s ease}
+.grid.fading{opacity:0;transform:translateY(8px)}
+.card{border-top:1px solid var(--line2);padding:28px 4px 26px;display:flex;flex-direction:column;gap:10px;animation:cardIn .45s cubic-bezier(.22,1,.36,1) backwards;transition:background .25s,box-shadow .25s;border-radius:2px}
+.card:hover{background:var(--ivory);box-shadow:var(--shadow-hover)}
+.card.hl{background:var(--soft)}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(min-width:901px){
+  .grid{margin-bottom:40px}
+  .card:nth-child(even){transform:translateY(40px)}
+}
+.card .zone-line{display:flex;align-items:center;gap:14px}
+.card .zone-line::after{content:"";flex:1;height:1px;background:var(--line)}
+.card .card-no{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:1.05rem;letter-spacing:0;color:var(--bronze)}
+.card h3{color:var(--ink);font-size:1.5rem;line-height:1.45;letter-spacing:.03em}
+.card p{font-size:1.01rem;color:#31413A;max-width:34em}
+.tags{display:flex;gap:16px;font-size:.86rem;letter-spacing:.1em;color:var(--muted);font-weight:500}
+.tags .free{color:var(--green)}
+.tags .book{color:var(--bronze)}
+.expand{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.22,1,.36,1)}
+.expand>div{overflow:hidden}
+.card.open .expand{grid-template-rows:1fr}
+.meta{border-top:1px solid var(--line);margin-top:6px;padding-top:14px;font-size:.97rem;color:#31413A;display:grid;gap:8px}
+.meta b{font-weight:500;color:var(--green);letter-spacing:.14em;font-size:11.5px;text-transform:uppercase;display:block}
+.card-actions{display:flex;align-items:center;gap:22px;margin-top:auto;padding-top:14px}
+.textbtn{border:none;background:none;cursor:pointer;font-size:.95rem;letter-spacing:.08em;font-weight:500;color:var(--green);padding:6px 0;border-bottom:1px solid var(--line2);transition:border-color .25s}
+.textbtn:hover{border-color:var(--green)}
+.textbtn .chev{display:inline-block;transition:transform .3s;margin-left:6px;font-family:"Cormorant Garamond",serif}
+.card.open .chev{transform:rotate(180deg)}
+.addbtn{margin-left:auto;border:1px solid var(--green);background:transparent;color:var(--green);border-radius:3px;padding:8px 18px;font-size:.93rem;letter-spacing:.06em;font-weight:500;cursor:pointer;transition:background .25s,color .25s}
+.addbtn:hover{background:var(--soft)}
+.addbtn.added{background:var(--soft);color:var(--green);border-color:var(--bronze)}
+.result-count{font-family:"Cormorant Garamond","Noto Serif TC",serif;font-style:italic;font-weight:600;font-size:1.05rem;color:var(--muted);margin-top:18px}
+
+/* ---------- map index ---------- */
+.map-list{border-top:1px solid var(--line2);margin-top:24px}
+.map-list .home-line{padding:18px 2px;border-bottom:1px solid var(--line);color:var(--green);font-family:"Noto Serif TC",serif;font-weight:600;letter-spacing:.06em}
+.map-list ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 44px}
+.map-list li{border-bottom:1px solid var(--line);padding:15px 2px;cursor:pointer;transition:background .25s,padding-left .3s;font-size:1rem;color:var(--ink)}
+.map-list li:hover{background:var(--ivory);padding-left:10px}
+.map-list li.hl{background:var(--soft);padding-left:10px}
+.map-list .z{display:block}
+.map-list small{color:var(--muted);font-size:.92rem}
+
+/* ---------- itinerary ---------- */
+.panel{border:1px solid var(--line2);background:var(--sand);border-radius:4px;padding:34px;margin-top:26px}
+.trip-overview{display:flex;flex-wrap:wrap;gap:12px 44px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:8px}
+.trip-overview div span{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--muted);font-weight:500;text-transform:uppercase}
+.trip-overview div b{font-family:"Cormorant Garamond","Noto Serif TC",serif;font-size:1.5rem;color:var(--green);font-weight:600}
+.trip-list{list-style:none}
+.trip-list li{display:flex;align-items:baseline;gap:16px;padding:16px 4px;border-bottom:1px solid var(--line);cursor:grab;transition:background .25s,opacity .25s}
+.trip-list li.dragging{opacity:.35}
+.trip-list li.dragover{background:var(--soft)}
+.trip-list .n{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--bronze);min-width:28px}
+.trip-list b{font-family:"Noto Serif TC",serif;font-weight:600;color:var(--ink)}
+.trip-list small{color:var(--muted);display:block;font-size:.93rem}
+.trip-tools{margin-left:auto;display:flex;gap:6px;flex:none}
+.trip-tools button{border:1px solid var(--line2);background:var(--paper);width:32px;height:32px;border-radius:3px;cursor:pointer;color:#3C4C42;transition:border-color .25s,color .25s;line-height:1}
+.trip-tools button:hover{border-color:var(--green);color:var(--green)}
+.panel-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:26px}
+.btn{border:1px solid var(--green);background:var(--sand);color:var(--green);border-radius:3px;padding:11px 30px;letter-spacing:.14em;font-size:.9rem;font-weight:500;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn:hover{background:var(--sand-deep);color:var(--green-deep)}
+.btn.ghost{background:transparent;color:var(--muted);border-color:var(--line2)}
+.btn.ghost:hover{color:var(--green);border-color:var(--green)}
+
+/* ---------- recommendations (editorial numbering) ---------- */
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:10px;counter-reset:rec}
+.rec{padding:30px 0 8px;border-bottom:1px solid var(--line);counter-increment:rec}
+.rec h3{color:var(--ink);font-size:1.5rem;letter-spacing:.1em;margin-bottom:14px}
+.rec h3::before{content:counter(rec,decimal-leading-zero);font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:1.05rem;color:var(--bronze);margin-right:16px;letter-spacing:0}
+.rec dl{display:grid;gap:16px}
+.rec dt{font-family:"Noto Serif TC",serif;font-weight:600;color:var(--green);letter-spacing:.05em}
+.rec dd{font-size:1rem;color:#31413A;max-width:680px}
+@media(max-width:760px){.rec-grid{grid-template-columns:1fr}}
+.weather-text{font-size:1.05rem;color:#31413A;max-width:680px}
+.weather-text b{color:var(--green);font-weight:500}
+
+.cta{display:flex;align-items:center;justify-content:space-between;max-width:1120px;margin:70px auto 0;padding:34px 22px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);text-decoration:none;color:var(--green);font-family:"Cormorant Garamond","Noto Serif TC",serif;font-weight:600;font-size:1.6rem;letter-spacing:.08em;transition:background .3s}
+.cta:hover{background:var(--sand)}
+.cta .arrow{font-family:"Cormorant Garamond",serif;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.cta:hover .arrow{transform:translateX(10px)}
+footer{text-align:center;background:transparent;color:var(--muted);font-size:.85rem;letter-spacing:.14em;padding:44px 22px 18px}
+.divider{max-width:1120px;margin:90px auto 0;padding:0 22px}
+.divider hr{border:none;border-top:1px solid var(--line2)}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:1000;background:rgba(255,253,248,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottomnav a{flex:1;text-align:center;padding:14px 4px 15px;text-decoration:none;color:var(--muted);font-size:.92rem;letter-spacing:.18em;font-weight:500}
+.bottomnav a.active{color:var(--green);font-weight:500;box-shadow:inset 0 2px 0 var(--bronze)}
+@media(min-width:860px){.bottomnav{display:none}body{padding-bottom:0}}
+@media(max-width:900px){
+  .plan-grid{grid-template-columns:1fr}
+  .detail{background:var(--paper);border:1px solid var(--line2);border-radius:6px;box-shadow:var(--shadow-hover);padding:30px 22px 24px;position:relative;min-height:0}
+  .detail::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:36px;height:3px;border-radius:2px;background:var(--line2)}
+  .circles{grid-template-columns:1fr 1fr}
+  .circle:nth-child(2){border-right:none}
+  .circle:nth-child(1),.circle:nth-child(2){border-bottom:1px solid var(--line)}
+  .grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  body{font-size:16.5px;line-height:1.75}
+  .hero{padding:64px 20px 40px}
+  #london .hero{padding-top:76px}
+  section{padding:56px 20px 4px}
+  .logo small{display:none}
+  .topbar-in{gap:10px;padding:12px 16px}
+  .logo{font-size:1.05rem}
+  .switch a{padding:6px 10px;letter-spacing:.04em;font-size:.85rem}
+  .langbtn{font-size:.85rem}
+  .panel{padding:24px 20px}
+  .hotspot{font-size:.72rem}
+  .hotspot::after{width:26px;height:26px}
+  .hotspot::before{width:34px;height:34px}
+  .hotspot .tip{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  .card:nth-child(even){transform:none}
+}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>#leafletMap{height:420px;border:1px solid var(--line);border-radius:4px;margin-top:24px;z-index:0}.leaflet-container{font-family:inherit;background:var(--ivory)}</style>
+</head>
+<body data-page="preview">
+<header class="topbar"><div class="topbar-in">
+  <a class="logo" href="../welcome/">CALEE<span class="seal" aria-hidden="true"></span><small>HOLLOWAY · LONDON</small></a>
+  <nav class="switch"><a href="../welcome/" class="" data-switch="welcome" data-i18n="siteHome">寓所</a><a href="../london/" class="active" data-switch="london" data-i18n="siteLondon">倫敦漫遊</a></nav>
+  <button class="langbtn" id="langBtn" type="button">EN</button>
+</div></header>
+
+<div id="london">
+  <div class="hero">
+    <div class="place">Piccadilly Line · Direct to the Centre</div>
+    <h1 data-i18n="londonTitle">自寓所出發，漫遊倫敦</h1>
+    <p class="lede" data-i18n="londonSub"></p>
+    <div class="hero-meta">
+      <div><span>King's Cross</span><b data-i18n="metaKx">兩站</b></div>
+      <div><span>British Museum</span><b data-i18n="metaBm">四站</b></div>
+      <div><span>Covent Garden</span><b data-i18n="metaCg">六站</b></div>
+    </div>
+  </div>
+  <div class="notice"><p><b data-i18n="matchDayTitle">比賽日</b>　<span data-i18n="matchDay"></span></p></div>
+
+  <section>
+    <div class="sec-head reveal"><span class="no">No. 01</span><h2 data-i18n="circlesTitle">依距離而行</h2></div>
+    <p class="hint reveal" data-i18n="circlesHint"></p>
+    <div class="circles" id="circles">
+      <button class="circle reveal" data-zone="walk"><span class="ring"><i></i></span><h3 data-i18n="circleWalk"></h3><p data-i18n="circleWalkD"></p><span class="count" data-count="walk"></span></button>
+      <button class="circle reveal" data-zone="m15"><span class="ring"><i></i></span><h3 data-i18n="circle15"></h3><p data-i18n="circle15D"></p><span class="count" data-count="m15"></span></button>
+      <button class="circle reveal" data-zone="m30"><span class="ring"><i></i></span><h3 data-i18n="circle30"></h3><p data-i18n="circle30D"></p><span class="count" data-count="m30"></span></button>
+      <button class="circle reveal" data-zone="day"><span class="ring"><i></i></span><h3 data-i18n="circleDay"></h3><p data-i18n="circleDayD"></p><span class="count" data-count="day"></span></button>
+    </div>
+  </section>
+
+  <section id="places">
+    <div class="sec-head reveal"><span class="no">No. 02</span><h2 data-i18n="scenarioTitle">今日行程</h2></div>
+    <p class="hint reveal" data-i18n="scenarioHint"></p>
+    <div class="chips">
+      <button class="chip active" data-scenario="all" data-i18n="scAll">全部</button>
+      <button class="chip" data-scenario="oneday" data-i18n="scOneDay">僅有一日</button>
+      <button class="chip" data-scenario="rain" data-i18n="scRain">雨日之選</button>
+      <button class="chip" data-scenario="first" data-i18n="scFirst">初訪必至</button>
+      <button class="chip" data-scenario="near" data-i18n="scNear">近處漫步</button>
+      <button class="chip toggle" id="filterFree" data-i18n="filterFree">免費入場</button>
+      <button class="chip toggle" id="filterBooking" data-i18n="filterBooking">須預約</button>
+    </div>
+    <input class="search" id="placeSearch" type="search" data-i18n-ph="searchPlace" placeholder="搜尋地點">
+    <p class="result-count" id="resultCount"></p>
+    <div class="grid" id="placeGrid"></div>
+  </section>
+
+  <section>
+    <div class="sec-head reveal"><span class="no">No. 03</span><h2 data-i18n="mapTitle">方位索引</h2></div>
+    <p class="hint reveal" data-i18n="mapNote"></p>
+    <div id="leafletMap" role="application" aria-label="London map"></div>
+    <div class="map-list" id="map"></div>
+  </section>
+
+  <section>
+    <div class="sec-head reveal"><span class="no">No. 04</span><h2 data-i18n="itineraryTitle">行程編排</h2></div>
+    <p class="hint reveal" data-i18n="itineraryHint"></p>
+    <div class="panel">
+      <div class="trip-overview" id="tripOverview"></div>
+      <div id="tripList"></div>
+      <div class="panel-actions">
+        <button class="btn" id="copyTrip" data-i18n="copyTrip">複製行程</button>
+        <button class="btn ghost" id="clearTrip" data-i18n="clearTrip">清除</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="recommendations">
+    <div class="sec-head reveal"><span class="no">No. 05</span><h2 data-i18n="recTitle">Calee 的私房推薦</h2></div>
+    <p class="hint reveal" data-i18n="recHint"></p>
+    <div class="rec-grid" id="recGrid"></div>
+  </section>
+
+  <section>
+    <div class="sec-head reveal"><span class="no">No. 06</span><h2 data-i18n="weatherTitle">天候與衣著</h2></div>
+    <div class="panel"><p class="weather-text" id="weatherLive" style="margin-bottom:12px"></p><p class="weather-text" id="weather"></p></div>
+  </section>
+
+  <section id="notes">
+    <div class="sec-head reveal"><span class="no">No. 07</span><h2 data-i18n="notesTitle">啟程之前</h2></div>
+    <p class="hint reveal" data-i18n="notesHint"></p>
+    <div class="progress"><i id="notesListProgress"></i></div>
+    <p class="progress-label" id="notesListProgressLabel"></p>
+    <div class="notes-grid" id="notesList"></div>
+  </section>
+
+  <section>
+    <div class="sec-head reveal"><span class="no">No. 08</span><h2 data-i18n="packingTitle">行囊清單</h2></div>
+    <div class="progress"><i id="packingListProgress"></i></div>
+    <p class="progress-label" id="packingListProgressLabel"></p>
+    <div class="notes-grid" id="packingList"></div>
+  </section>
+  <a class="cta" href="../welcome/"><span data-i18n="goHome">返回寓所</span><span class="arrow">⟶</span></a>
+  <footer data-i18n="footer"></footer>
+</div>
+
+<nav class="bottomnav">
+<a href="../welcome/" data-nav="welcome" data-i18n="navHome">寓所</a>
+<a href="#places" data-nav="places" data-i18n="navPlaces">倫敦</a>
+<a href="../welcome/#house" data-nav="house" data-i18n="navHouse">平面</a>
+<a href="#notes" data-nav="notes" data-i18n="navNotes">須知</a>
+</nav>
+<script>window.PLACE_COORDS={"emirates": [51.5549, -0.1084], "gillespie": [51.559, -0.106], "highbury": [51.5503, -0.0996], "farm": [51.5518, -0.1168], "canal": [51.532, -0.102], "parkland": [51.565, -0.11], "kingscross": [51.5308, -0.1238], "britishmuseum": [51.5194, -0.127], "coventgarden": [51.5117, -0.124], "camden": [51.5414, -0.1465], "westminster": [51.4995, -0.1248], "southken": [51.4967, -0.1764], "tower": [51.5081, -0.0759], "skygarden": [51.5113, -0.0837], "harrypotter": [51.6903, -0.4182], "cambridge": [52.2053, 0.1218], "windsor": [51.4839, -0.6044], "oxford": [51.752, -1.2577], "brighton": [50.8225, -0.1372], "bath": [51.3811, -2.359]};window.HOME_AREA=[51.552,-0.113];</script>
+<script>
+window.I18N={
+zh:{
+ siteHome:"寓所",siteLondon:"倫敦漫遊",langBtn:"EN",
+ welcomeTitle:"倫敦寓所，靜候光臨",
+ welcomeSub:"寓所位於 Holloway，毗鄰 Emirates Stadium。停留期間，屋內物件皆可使用；本手冊逐一說明其位置與使用方式。若欲外出遊覽，請至上方「倫敦漫遊」。",
+ addressLabel:"位置",addressValue:"Holloway 一帶 · 地址由 Calee 私下提供",tubeLabel:"最近車站",tubeValue:"Holloway Road · 步行約八分鐘；Arsenal、Drayton Park 亦近",lineLabel:"地鐵線",
+ matchDayTitle:"比賽日",matchDay:"Arsenal 主場賽事期間，Holloway Road 站時有僅供出站之管制，周邊道路亦可能封閉。啟程前，請查閱賽程與 TfL 即時資訊。",
+ floorTitle:"寓所平面",floorHint:"將游標停於圖上編號，或輕觸編號與右側名錄，即可閱覽各物件的使用說明；亦可依房間篩選，或以關鍵字搜尋。",
+ searchHome:"搜尋寓所內的物件",allRooms:"全部",roomLiving:"客廳",roomKitchen:"廚房",roomBedroom:"臥室",roomBathroom:"浴室",roomHall:"玄關",
+ detailDefaultRoom:"迎賓手冊",detailDefaultTitle:"請選擇一項物件",detailDefaultBody:"平面圖上共標示十五項物件，涵蓋咖啡設備、廚房器具、洗衣設備與日常起居。選定之後，使用說明將於此處展開。",
+ homeNotesTitle:"入住須知",goLondon:"前往倫敦漫遊",goHome:"返回寓所",
+ londonTitle:"自寓所出發，漫遊倫敦",
+ londonSub:"寓所鄰近 Piccadilly line，可直達市中心：King's Cross 兩站、大英博物館四站、Covent Garden 六站。以下地點依距離分列，輕觸卡片可展開交通、票價與預約資訊。",
+ metaKx:"兩站",metaBm:"四站",metaCg:"六站",
+ circlesTitle:"依距離而行",circlesHint:"選擇任一距離圈，下方名錄即隨之篩選；再次選擇同一圈，則回復全部地點。",
+ circleWalk:"步行可達",circleWalkD:"二十五分鐘步程之內，球場、公園、運河與城市農場。",
+ circle15:"地鐵十五分鐘",circle15D:"King's Cross、大英博物館、Soho 與 Covent Garden。",
+ circle30:"地鐵三十分鐘",circle30D:"Westminster、博物館區、倫敦塔與免費高空景觀。",
+ circleDay:"一日遠行",circleDayD:"Cambridge、Windsor、Oxford、Brighton 與 Bath。",
+ placesUnit:"處地點",
+ scenarioTitle:"今日行程",scenarioHint:"依當日時間與天候選擇情境，或以免費、須預約等條件進一步篩選。",
+ scOneDay:"僅有一日",scRain:"雨日之選",scFirst:"初訪必至",scNear:"近處漫步",scAll:"全部",
+ filterFree:"免費入場",filterBooking:"須預約",searchPlace:"搜尋地點",
+ resultCount:"共 {n} 處地點",noResult:"未有符合條件的地點，請放寬篩選條件。",
+ mapTitle:"方位索引",mapNote:"全部地點依距離圈臚列；選擇任一條目，頁面將捲動至對應卡片並展開詳情。",
+ homeLine:"寓所 · Holloway 一帶（地址由 Calee 私下提供）· 最近車站 Holloway Road / Arsenal / Drayton Park",
+ free:"免費入場",booking:"須預約",walk:"步行圈",m15:"十五分鐘圈",m30:"三十分鐘圈",daytrip:"一日遠行",
+ transport:"交通",price:"票價",bookTip:"預約",details:"詳情",collapse:"收起",
+ itineraryTitle:"行程編排",itineraryHint:"將心儀地點加入行程，拖曳或以箭頭調整次序，總覽將即時更新；完成後可複製全文，傳予同行者。",
+ itineraryEmpty:"行程尚屬空白。請於上方卡片選擇「加入行程」。",
+ addTrip:"加入行程",inTrip:"已加入",clearTrip:"清除",copyTrip:"複製行程",copied:"已複製",
+ ovPlaces:"地點",ovFree:"免費入場",ovBooking:"須預約",ovZones:"涵蓋距離圈",
+ moveUp:"上移",moveDown:"下移",remove:"移除",
+ notesTitle:"啟程之前",notesHint:"逐項確認，待全數完成後再行啟程。",
+ packingTitle:"行囊清單",weatherTitle:"天候與衣著",recTitle:"Calee 的私房推薦",recHint:"以下為 Calee 多年居倫敦的個人之選：餐桌、茶、劇場與購物，皆經親身驗證，供諸位參考。",
+ weatherBody:"倫敦天候多變，同一日內或有四季之感。出門前請查閱天氣預報，衣著以分層為宜，並攜帶防水外套。冬季約於下午四時入夜，夏季則至晚間九時後方才天黑，安排行程時宜將日照納入考量。若遇雨日，可選用上方「雨日之選」，將一日交予博物館。",
+ progressText:"已完成 {done} / {total}",
+ navHome:"寓所",navPlaces:"倫敦",navHouse:"平面",navNotes:"須知",
+ footer:"倫敦 · Holloway — 票價經二〇二六年查證，啟程前請以官方網站為準"
+},
+en:{
+ siteHome:"The Residence",siteLondon:"London",langBtn:"中文",
+ welcomeTitle:"A quiet welcome to our London residence",
+ welcomeSub:"The flat sits in Holloway, beside Emirates Stadium. During your stay, everything in the home is at your disposal; this handbook notes where each item is and how it is used. For days out in the city, please turn to “London” above.",
+ addressLabel:"Location",addressValue:"Holloway · address provided privately by Calee",tubeLabel:"Nearest stations",tubeValue:"Holloway Road · eight minutes on foot; Arsenal and Drayton Park also nearby",lineLabel:"Underground line",
+ matchDayTitle:"Match days",matchDay:"On Arsenal home days, Holloway Road station may become exit-only and nearby roads may close. Please consult the fixture list and TfL service updates before setting out.",
+ floorTitle:"Plan of the residence",floorHint:"Rest the cursor on a numbered point, or select a number or an entry in the index, to read the notes for each item. You may also filter by room or search by keyword.",
+ searchHome:"Search items in the residence",allRooms:"All",roomLiving:"Reception",roomKitchen:"Kitchen",roomBedroom:"Bedroom",roomBathroom:"Bathroom",roomHall:"Hall",
+ detailDefaultRoom:"Guest handbook",detailDefaultTitle:"Please select an item",detailDefaultBody:"Fifteen items are marked on the plan, from the coffee equipment and kitchenware to laundry and the details of daily life. Once selected, the notes will unfold here.",
+ homeNotesTitle:"Notes for your stay",goLondon:"Continue to London",goHome:"Return to the residence",
+ londonTitle:"London, from our doorstep",
+ londonSub:"The residence is served by the Piccadilly line, direct to the centre: two stops to King's Cross, four to the British Museum, six to Covent Garden. Places are arranged by distance; select a card to unfold transport, admission and booking details.",
+ metaKx:"2 stops",metaBm:"4 stops",metaCg:"6 stops",
+ circlesTitle:"By distance",circlesHint:"Select a circle to filter the index below; select it once more to restore every place.",
+ circleWalk:"On foot",circleWalkD:"Within a twenty-five-minute walk: the stadium, parks, canal and city farm.",
+ circle15:"Fifteen minutes by Tube",circle15D:"King's Cross, the British Museum, Soho and Covent Garden.",
+ circle30:"Thirty minutes by Tube",circle30D:"Westminster, the museum quarter, the Tower and free views from above.",
+ circleDay:"A day beyond London",circleDayD:"Cambridge, Windsor, Oxford, Brighton and Bath.",
+ placesUnit:"places",
+ scenarioTitle:"The day ahead",scenarioHint:"Choose according to the hours available and the weather, or refine the list by admission and booking.",
+ scOneDay:"One day only",scRain:"For a rainy day",scFirst:"First visit",scNear:"Close to home",scAll:"All places",
+ filterFree:"Free admission",filterBooking:"Booking required",searchPlace:"Search places",
+ resultCount:"{n} places",noResult:"No places match these conditions. Please widen the selection.",
+ mapTitle:"Index by direction",mapNote:"Every place, arranged by circle. Select an entry and the page will move to its card and unfold the details.",
+ homeLine:"The residence · Holloway (address provided privately by Calee) · nearest stations Holloway Road / Arsenal / Drayton Park",
+ free:"Free admission",booking:"Book ahead",walk:"On foot",m15:"15-minute circle",m30:"30-minute circle",daytrip:"Day trip",
+ transport:"Getting there",price:"Admission",bookTip:"Booking",details:"Details",collapse:"Close",
+ itineraryTitle:"Composing an itinerary",itineraryHint:"Add the places you favour, then drag them — or use the arrows — to settle the order. The summary updates as you go, and the finished list may be copied for your companions.",
+ itineraryEmpty:"The itinerary is presently empty. Please choose “Add to itinerary” on a card above.",
+ addTrip:"Add to itinerary",inTrip:"Added",clearTrip:"Clear",copyTrip:"Copy itinerary",copied:"Copied",
+ ovPlaces:"Places",ovFree:"Free admission",ovBooking:"To book",ovZones:"Circles covered",
+ moveUp:"Move up",moveDown:"Move down",remove:"Remove",
+ notesTitle:"Before departure",notesHint:"Please confirm each item in turn before setting out.",
+ packingTitle:"Packing list",weatherTitle:"Weather and dress",recTitle:"Calee’s personal recommendations",recHint:"What follows is Calee’s own selection from years of living in London — table, tea, theatre and shopping, each tried and trusted.",
+ weatherBody:"London weather is changeable, and a single day may hold something of all four seasons. Please consult the forecast before leaving, dress in layers, and carry a waterproof coat. In winter darkness falls by about four in the afternoon; in summer light remains past nine in the evening, and the hours of daylight are worth weighing when planning. On a rainy day, the selection above will happily give the hours to the museums.",
+ progressText:"{done} of {total} complete",
+ navHome:"Residence",navPlaces:"London",navHouse:"Plan",navNotes:"Notes",
+ footer:"Holloway, London — admission prices verified in 2026; please confirm on official sites before departure"
+}};
+window.ROOMS={zh:{living:"客廳",kitchen:"廚房",bedroom:"臥室",bathroom:"浴室",hall:"玄關",balcony:"陽台"},en:{living:"Reception room",kitchen:"Kitchen",bedroom:"Bedroom",bathroom:"Bathroom",hall:"Entrance hall",balcony:"Balcony"}};
+</script>
+<script>
+window.PLACES=[
+{id:"emirates",zone:"walk",free:false,booking:true,tags:["near"],zh:{name:"Emirates Stadium 球場導覽",desc:"Arsenal 主場近在咫尺。導覽與博物館約需一至兩小時，非比賽日可於現場購票。",transport:"步行約五分鐘",price:"成人約 £32–36；博物館單獨入場 £10",book:"建議預先於線上訂票；主場比賽日不開放"},en:{name:"Emirates Stadium Tour",desc:"Arsenal's home ground stands close by. The tour and museum require one to two hours; tickets are available on the day outside match days.",transport:"About five minutes on foot",price:"Adults about £32–36; museum alone £10",book:"Online booking is advised; closed on home match days"}},
+{id:"gillespie",zone:"walk",free:true,booking:false,tags:["near"],zh:{name:"Gillespie Park 生態保護區",desc:"球場後方的池塘與林地，為 Islington 規模最大的自然保護區，宜於散步靜思。",transport:"步行約十分鐘",price:"免費",book:"無須預約；Emirates 活動日休園，開放時間為上午八時至黃昏"},en:{name:"Gillespie Park Nature Reserve",desc:"Ponds and woodland behind the stadium, and Islington's largest nature reserve — well suited to a quiet walk.",transport:"About ten minutes on foot",price:"Free",book:"No booking required; closed on Emirates event days, open 8am to dusk"}},
+{id:"highbury",zone:"walk",free:true,booking:false,tags:["near"],zh:{name:"Highbury Fields",desc:"Islington 最寬廣的公園，園內設有咖啡館與泳池，天晴時宜野餐小憩。",transport:"步行十五至二十分鐘",price:"免費",book:"無須預約；冬季約下午五時起陸續上鎖"},en:{name:"Highbury Fields",desc:"Islington's most spacious park, with a café and pool; on a fine day it lends itself to a picnic.",transport:"Fifteen to twenty minutes on foot",price:"Free",book:"No booking required; gates are locked from about 5pm in winter"}},
+{id:"farm",zone:"walk",free:true,booking:false,tags:["near"],zh:{name:"Freightliners City Farm",desc:"社區經營的城市農場，飼有羊、豬與雞，規模雖小，氣氛溫和親切。",transport:"步行約十五分鐘",price:"免費，歡迎捐款",book:"週一及週三至週日 10:30–16:30 開放，週二休園"},en:{name:"Freightliners City Farm",desc:"A community-run city farm with goats, pigs and chickens — modest in scale and gentle in spirit.",transport:"About fifteen minutes on foot",price:"Free; donations welcome",book:"Open Monday and Wednesday to Sunday, 10:30–16:30; closed Tuesday"}},
+{id:"canal",zone:"walk",free:true,booking:false,tags:["near"],zh:{name:"Regent's Canal 運河步道（Angel 段）",desc:"沿運河西行可達 King's Cross，東行通往 Victoria Park；Islington Tunnel 一段須改行地面繞道。",transport:"步行約二十五分鐘至 Angel",price:"免費",book:"無須預約"},en:{name:"Regent's Canal Towpath (Angel)",desc:"Westward the canal leads to King's Cross, eastward to Victoria Park; at Islington Tunnel the path detours above ground.",transport:"About twenty-five minutes on foot to Angel",price:"Free",book:"No booking required"}},
+{id:"parkland",zone:"walk",free:true,booking:false,tags:["near"],zh:{name:"Parkland Walk",desc:"由舊鐵道改建的綠色長廊，全長四點五英里，自 Finsbury Park 延伸至 Alexandra Palace。",transport:"步行至 Finsbury Park 起點",price:"免費",book:"無須預約"},en:{name:"Parkland Walk",desc:"A green corridor along a former railway, four and a half miles from Finsbury Park to Alexandra Palace.",transport:"Walk to the Finsbury Park entrance",price:"Free",book:"No booking required"}},
+{id:"kingscross",zone:"m15",free:true,booking:false,tags:["first","rain"],zh:{name:"King's Cross 與 St Pancras",desc:"九又四分之三月台、Coal Drops Yard 與運河畔的 Granary Square 皆在此區，歐洲之星亦由此出發。",transport:"Holloway Road 搭乘兩站，約五分鐘",price:"免費參觀",book:"無須預約"},en:{name:"King's Cross and St Pancras",desc:"Platform 9¾, Coal Drops Yard and Granary Square by the canal are gathered here; Eurostar also departs from St Pancras.",transport:"Two stops from Holloway Road, about five minutes",price:"Free to explore",book:"No booking required"}},
+{id:"britishmuseum",zone:"m15",free:true,booking:true,tags:["first","rain","oneday"],zh:{name:"British Museum 大英博物館",desc:"常設展覽免費開放，羅塞塔石碑與木乃伊皆藏於此；週五延長開放至晚間八時三十分。",transport:"搭乘四站至 Russell Square，約九分鐘，續步行前往",price:"常設展覽免費，特展另行收費",book:"建議預訂免費時段票；行李箱不得攜入"},en:{name:"British Museum",desc:"The permanent galleries are free, and hold the Rosetta Stone and the mummies among much else; on Fridays the museum remains open until 8:30pm.",transport:"Four stops to Russell Square, about nine minutes, then a short walk",price:"Permanent galleries free; exhibitions charged separately",book:"A free timed ticket is advised; suitcases may not be taken inside"}},
+{id:"coventgarden",zone:"m15",free:true,booking:false,tags:["first","oneday"],zh:{name:"Covent Garden、Soho 與中國城",desc:"西區劇場、街頭表演與餐飲酒吧最為密集的一帶，入夜後尤見繁華。",transport:"Piccadilly line 六至七站，約十三至十五分鐘",price:"免費參觀",book:"餐廳與劇場票券宜預先訂妥"},en:{name:"Covent Garden, Soho and Chinatown",desc:"The densest quarter of theatres, street performance, restaurants and bars, at its most animated after dark.",transport:"Six to seven stops on the Piccadilly line, about thirteen to fifteen minutes",price:"Free to explore",book:"Restaurants and theatre tickets are best reserved in advance"}},
+{id:"camden",zone:"m15",free:true,booking:false,tags:[],zh:{name:"Camden Market",desc:"運河畔的市集，古著、街頭小食與唱片並陳；週末最為熱鬧，亦最為擁擠。",transport:"搭乘公車，或步行至 Kentish Town 轉乘地鐵，約二十分鐘",price:"免費參觀",book:"無須預約"},en:{name:"Camden Market",desc:"Markets along the canal offering vintage clothing, street food and records; liveliest, and most crowded, at weekends.",transport:"By bus, or walk to Kentish Town for the Tube; about twenty minutes",price:"Free to explore",book:"No booking required"}},
+{id:"westminster",zone:"m30",free:false,booking:true,tags:["first","oneday"],zh:{name:"Westminster：Big Ben 與西敏寺",desc:"國會大廈、大笨鐘與白金漢宮同屬此區。西敏寺成人票 £32，週日不開放參觀。",transport:"約二十五分鐘，於 Green Park 轉乘或步行",price:"戶外參觀免費；西敏寺 £32",book:"西敏寺時段票建議預先訂妥"},en:{name:"Westminster: Big Ben and the Abbey",desc:"Parliament, Big Ben and Buckingham Palace belong to this quarter. Admission to the Abbey is £32 for adults; it is closed to sightseeing on Sundays.",transport:"About twenty-five minutes, changing at Green Park or walking",price:"Free from outside; Abbey £32",book:"Timed Abbey tickets are best booked in advance"}},
+{id:"southken",zone:"m30",free:true,booking:true,tags:["first","rain","oneday"],zh:{name:"South Kensington 博物館區",desc:"自然史博物館、科學博物館與 V&A 三館相鄰，常設展覽皆免費，足以消磨一整日。",transport:"Piccadilly line 直達，約二十五至二十八分鐘",price:"常設展覽免費",book:"科學博物館必須預訂免費票；自然史博物館建議預訂；V&A 無須預約"},en:{name:"South Kensington Museum Quarter",desc:"The Natural History Museum, Science Museum and V&A stand side by side, their permanent galleries all free — enough for an entire day.",transport:"Direct on the Piccadilly line, about twenty-five to twenty-eight minutes",price:"Permanent galleries free",book:"Science Museum free tickets are mandatory; Natural History booking is advised; V&A requires none"}},
+{id:"tower",zone:"m30",free:false,booking:true,tags:["first","oneday"],zh:{name:"Tower of London 倫敦塔",desc:"王冠珠寶、渡鴉與千年城堡。建議於開門時先往 Crown Jewels，以避開人潮。",transport:"前往 Tower Hill，約三十分鐘",price:"成人 £38",book:"務必於線上訂票，時段常告售罄"},en:{name:"Tower of London",desc:"The Crown Jewels, the ravens and a thousand years of fortification. Arrive at opening and go first to the Jewels to avoid the crowds.",transport:"About thirty minutes to Tower Hill",price:"Adults £38",book:"Online booking is essential; time slots sell out"}},
+{id:"skygarden",zone:"m30",free:true,booking:true,tags:["first"],zh:{name:"免費高空景觀：Sky Garden 與 Horizon 22",desc:"免費俯瞰倫敦全景，是取代 Shard 與 London Eye 的明智之選。兩處皆設安檢，宜輕裝前往。",transport:"前往 Monument 或 Bank，約三十分鐘",price:"免費",book:"Sky Garden 每週一釋出三週後票券；Horizon 22 採免費時段票"},en:{name:"Free Views from Above: Sky Garden and Horizon 22",desc:"Panoramas of London without charge — a considered alternative to the Shard and the London Eye. Both have security checks, so travel light.",transport:"About thirty minutes to Monument or Bank",price:"Free",book:"Sky Garden releases tickets on Mondays, three weeks ahead; Horizon 22 uses free timed tickets"}},
+{id:"harrypotter",zone:"m30",free:false,booking:true,tags:["rain"],zh:{name:"哈利波特影城 Warner Bros. Studio Tour",desc:"電影場景與道具的完整呈現，宜預留半日以上。此為全冊最須提早訂票的一項。",transport:"Euston 搭乘火車至 Watford Junction 約二十分鐘，轉乘免費接駁車",price:"成人 £58.50（二〇二六年）",book:"僅供預訂，現場不售票；週末須提早數週乃至數月"},en:{name:"Warner Bros. Studio Tour",desc:"The film sets and props in full, deserving half a day or more. Of everything in this handbook, this most requires booking well ahead.",transport:"Train from Euston to Watford Junction, about twenty minutes, then the free shuttle",price:"Adults £58.50 (2026)",book:"Advance booking only, with no tickets at the door; weekends require weeks or months of foresight"}},
+{id:"cambridge",zone:"day",free:false,booking:true,tags:["oneday"],zh:{name:"Cambridge 劍橋",desc:"學院建築、撐篙與 King's College 禮拜堂。自寓所出發，此為最為順暢的一日遠行。",transport:"King's Cross 快車，四十九分鐘",price:"King's College 禮拜堂線上票 £15.75；撐篙 £28.50 起",book:"禮拜堂與撐篙皆建議預先訂妥"},en:{name:"Cambridge",desc:"Colleges, punting and King's College Chapel. From the residence, this is the most seamless of day trips.",transport:"Fast train from King's Cross, forty-nine minutes",price:"King's College Chapel £15.75 online; punting from £28.50",book:"Both chapel and punting are best booked in advance"}},
+{id:"windsor",zone:"day",free:false,booking:true,tags:[],zh:{name:"Windsor 溫莎",desc:"溫莎城堡與河畔小鎮，沿河散步尤為宜人。",transport:"Paddington 經 Slough，二十八至三十八分鐘；可刷 contactless，Oyster 不適用",price:"城堡預訂票 £32，週二與週三休館",book:"城堡票券建議預先訂妥"},en:{name:"Windsor",desc:"Windsor Castle and its riverside town, particularly pleasant for a walk by the water.",transport:"Paddington via Slough, twenty-eight to thirty-eight minutes; contactless accepted, Oyster is not",price:"Castle £32 when booked; closed Tuesday and Wednesday",book:"Castle tickets are best booked in advance"}},
+{id:"oxford",zone:"day",free:false,booking:true,tags:[],zh:{name:"Oxford 牛津",desc:"學院建築、免費的 Ashmolean 博物館，以及哈利波特的取景之地。",transport:"Paddington 出發，約五十二分鐘",price:"Christ Church 當日約 £24.95；Ashmolean 免費",book:"各學院分別收費，熱門者宜預先訂票"},en:{name:"Oxford",desc:"College architecture, the free Ashmolean Museum, and places familiar from the Harry Potter films.",transport:"About fifty-two minutes from Paddington",price:"Christ Church about £24.95 on the day; Ashmolean free",book:"Colleges charge separately; book the popular ones ahead"}},
+{id:"brighton",zone:"day",free:false,booking:false,tags:[],zh:{name:"Brighton 布萊頓",desc:"海濱、碼頭與 The Lanes 小巷，是倫敦人夏日的後花園。",transport:"Victoria 或 London Bridge 出發，約五十八分鐘",price:"Royal Pavilion £21.50；Advance 車票 £8 起",book:"車票提早預訂，價格相差甚鉅"},en:{name:"Brighton",desc:"The seafront, the pier and The Lanes — the summer garden of Londoners.",transport:"About fifty-eight minutes from Victoria or London Bridge",price:"Royal Pavilion £21.50; Advance train fares from £8",book:"Book train tickets early; the saving is considerable"}},
+{id:"bath",zone:"day",free:false,booking:true,tags:[],zh:{name:"Bath 巴斯",desc:"羅馬浴場與喬治亞式街道，整座城市皆列入世界遺產。Calee 認為，Fish & Chips 宜在此品嚐。",transport:"Paddington 直達，一小時十五至十九分鐘",price:"Roman Baths 預訂票 £24.50–34",book:"車票提早預訂相差甚鉅，預訂來回 £47.60，現場購票 £75.90"},en:{name:"Bath",desc:"The Roman Baths and Georgian streets, the whole city a World Heritage site. In Calee's judgement, this is also the place for fish and chips.",transport:"Direct from Paddington, one hour fifteen to nineteen minutes",price:"Roman Baths £24.50–34 when booked",book:"Advance train fares save a great deal: £47.60 return booked, against £75.90 on the day"}}
+];
+window.FURNITURE=[
+{id:"coffee",room:"kitchen",x:73,y:73,zh:{name:"咖啡設備：ECM Synchronika II 與 Niche Zero",desc:"位於廚房 alcove。若欲沖煮義式咖啡，請先開啟 ECM，預熱約二十至三十分鐘；以 Niche Zero 研磨豆倉中的咖啡豆，填粉、壓平後扣上沖煮頭，萃取約二十五至三十秒。奶泡完成後，請即刻擦拭蒸氣棒並空噴一次。手沖器具亦置於鄰近處。"},en:{name:"Coffee equipment: ECM Synchronika II and Niche Zero",desc:"In the kitchen alcove. For espresso, switch on the ECM and allow twenty to thirty minutes to warm; grind beans from the hopper with the Niche Zero, tamp, lock in the portafilter, and extract for about twenty-five to thirty seconds. After steaming milk, wipe and purge the wand at once. Pour-over equipment is kept nearby."}},
+{id:"pan",room:"kitchen",x:82,y:73,zh:{name:"鑄鐵鍋與碳鋼鍋",desc:"此類鍋具講究火候與養護。請先將鍋預熱，再下油，勿以冷鍋冷油煎肉，以免沾黏。鍋身切勿放入洗碗機，亦不宜長時間浸泡或久煮酸性食物。使用後以清水洗淨、擦乾，或置於小火上烘乾，再薄塗一層油以防鏽蝕。鍋身與鍋柄皆極燙，務必使用隔熱手套。烹調時請開啟抽油煙機；家中抽風較弱，請避免大火爆炒。"},en:{name:"Cast-iron and carbon-steel pans",desc:"These pans reward patience and proper care. Heat the pan first, then add oil; never sear meat in a cold pan with cold oil, or it will stick. They must not go in the dishwasher, nor be left soaking or used for long, acidic cooking. After washing, dry thoroughly — or warm briefly over a low flame — and apply the thinnest film of oil against rust. Pan and handle become very hot, so oven gloves are essential. Please keep the extractor running; extraction here is modest, so avoid fierce stir-frying."}},
+{id:"tapfilter",room:"kitchen",x:90,y:73,zh:{name:"Philips On-Tap 龍頭濾水器",desc:"裝設於廚房龍頭，切換開關即可取用過濾水，適合飲用與沖茶。惟此濾芯不具軟水之效，咖啡機請使用咖啡設備旁備妥的水，勿以龍頭水注入 ECM。"},en:{name:"Philips On-Tap water filter",desc:"Fitted to the kitchen tap; move the lever for filtered water, suitable for drinking and tea. It does not soften water, however, so please fill the espresso machine from the water kept beside the coffee equipment, never from the tap."}},
+{id:"knives",room:"kitchen",x:73,y:82,zh:{name:"刀具",desc:"刀請勿放入洗碗機。用完請即刻手洗，以白色 tea towel 擦乾，再放回刀架。白色 tea towel 置於烤箱之上。"},en:{name:"Knives",desc:"Please never put the knives in the dishwasher. Wash them by hand straight after use, dry them with the white tea towel, and return them to the knife block. The white tea towel is kept on top of the oven."}},
+{id:"ninja",room:"kitchen",x:82,y:82,zh:{name:"Ninja Combi 多功能料理機",desc:"平日晚餐多賴此機，氣炸、烘烤、蒸煮與煮飯皆可勝任。選定模式、溫度與時間後按下 Start；內鍋可取出清洗。抽油煙機效能有限，請避免高溫爆炒。"},en:{name:"Ninja Combi multicooker",desc:"The mainstay of weeknight suppers, capable of air-frying, baking, steaming and cooking rice. Select mode, temperature and time, then press Start; the pot lifts out for washing. As extraction is limited, please avoid high-heat stir-frying."}},
+{id:"instantpot",room:"kitchen",x:90,y:82,zh:{name:"Instant Pot Pro 5.7L 壓力鍋",desc:"此型號於面板自動洩壓，鍋蓋上並無手動開關。洩壓時請依序按下 Venting、Quick 與 Start，待顯示 OK to Open Lid 後方可開蓋，並請避開蒸氣。內鍋與鍋蓋零件可置於洗碗機上層，惟須先取下密封圈。"},en:{name:"Instant Pot Pro 5.7L pressure cooker",desc:"This model vents from the panel; there is no manual valve on the lid. To release pressure, press Venting, then Quick, then Start, and wait for “OK to Open Lid” before opening, keeping clear of the steam. The inner pot and lid parts may go in the dishwasher's top rack once the sealing ring is removed."}},
+{id:"rubbish",room:"kitchen",x:73,y:90,zh:{name:"垃圾、回收與垃圾袋",desc:"備用垃圾袋置於廚房水槽下方櫃中。廚房垃圾桶分為一般垃圾與回收兩類；紙類、塑膠、金屬與玻璃請沖淨後回收，廚餘另行放置。垃圾袋裝滿後請確實綁緊，送至大樓 ground floor：自大門進入後，垃圾桶位於左手邊，須以磁釦感應方可進入。請勿將垃圾袋置於門外走廊。"},en:{name:"Rubbish, recycling and bin liners",desc:"Spare bin liners are kept in the cupboard beneath the kitchen sink. Kitchen bins separate general waste from recycling; please rinse paper, plastic, metal and glass before recycling, and keep food waste apart. Once a bag is full, tie it securely and take it down to the ground floor: on entering through the main door, the bins are on the left-hand side, and a fob is required for entry. Please do not leave bags in the corridor."}},
+{id:"dishwasher",room:"kitchen",x:90,y:90,zh:{name:"洗碗機",desc:"家中慣用洗碗粉，而非洗碗錠，洗碗粉置於水槽下方櫃中。碗盤請先去除大塊殘渣，餐具尖端朝下，塑膠與木器置於上層。選定一般洗程後按下 Start，機門須確實扣緊方能啟動。鑄鐵鍋與碳鋼鍋切勿放入。"},en:{name:"Dishwasher",desc:"We use powder rather than tablets; the powder is kept in the cupboard beneath the sink. Scrape plates first, place cutlery points down, and put plastic and wood on the top rack. Choose a normal cycle and press Start; the door must click shut. Cast-iron and carbon-steel pans must never go inside."}},
+{id:"piano",room:"living",x:56,y:36,zh:{name:"Kawai 鋼琴",desc:"歡迎彈奏。晚間十時之後，請放輕觸鍵。琴身之上請勿放置飲品。"},en:{name:"Kawai piano",desc:"You are warmly invited to play. After ten in the evening, please keep a lighter touch, and do not set drinks upon the piano."}},
+{id:"hue",room:"living",x:63,y:27,zh:{name:"Philips Hue 智慧照明",desc:"客廳、走廊與臥室皆採 Hue 燈具，請以 Hey Siri 英文語音控制，例如：「Hey Siri, turn on the light in the living room」或「Hey Siri, turn off the light in the bedroom」，其餘房間亦可依此類推開關燈光。牆壁開關務必保持開啟，切勿切斷電源，否則語音控制將失效，燈具亦會離線。"},en:{name:"Philips Hue lighting",desc:"The reception room, hallway and bedroom are lit by Hue. Please use Hey Siri voice control in English — for example, “Hey Siri, turn on the light in the living room” or “Hey Siri, turn off the light in the bedroom” — and adapt the room name as needed. Wall switches must remain on; cutting the power disables voice control and takes the lights offline."}},
+{id:"dining",room:"living",x:72,y:48,zh:{name:"餐桌",desc:"用餐請於餐桌進行，飲品亦請置於桌面並留意傾灑。夜間休息的安排，請詢問 Calee。"},en:{name:"Dining table",desc:"Please take meals at the dining table, keeping drinks on its surface and minding against spills. For sleeping arrangements, please ask Calee."}},
+{id:"dryingrack",room:"living",x:88,y:42,zh:{name:"曬衣架（客廳）",desc:"曬衣架置於客廳，可移至窗邊使用。"},en:{name:"Clothes drying rack (reception room)",desc:"The drying rack is kept in the reception room and may be moved beside the window."}},
+{id:"dyson",room:"bathroom",x:16,y:72,zh:{name:"Dyson Supersonic Nural 吹風機",desc:"歡迎使用。其風力強勁，吹整瀏海時請選用低風速或擴散風嘴，以免髮絲被吹直。使用後請放回支架。"},en:{name:"Dyson Supersonic Nural hair dryer",desc:"You are welcome to use it. It is powerful; for a fringe, choose low speed or the diffuser so the hair is not blown straight. Please return it to its stand afterwards."}},
+{id:"washer",room:"hall",x:44,y:84,zh:{name:"洗衣烘衣機",desc:"位於玄關櫃內，為洗烘一體機。放入衣物並添加櫃旁的洗衣精，選用棉質或混合洗程；如需烘乾，請選 Dry 功能，惟衣物烘後略顯皺褶，重要衣物仍以晾曬為宜。洗滌完成後，請將機門留一縫隙以利通風。"},en:{name:"Washer-dryer",desc:"Within the entrance-hall cupboard, this machine both washes and tumble-dries. Add detergent from beside the cupboard and choose a cotton or mixed cycle; select Dry for tumble-drying, though garments emerge creased and finer pieces are better air-dried. Afterwards, leave the door ajar for ventilation."}},
+{id:"heating",room:"hall",x:55,y:76,zh:{name:"地暖",desc:"寓所採地暖系統，調整後反應緩慢，往往需時數小時。"},en:{name:"Underfloor heating",desc:"The residence is warmed from beneath the floor, and the system responds slowly, over hours rather than minutes."}}
+];
+window.HOME_NOTES=[
+{zh:{t:"鞋履",d:"進門請脫鞋，鞋櫃位於玄關。"},en:{t:"Shoes",d:"Please remove shoes at the door; storage is provided in the hall."}},
+{zh:{t:"浴室",d:"淋浴後請刮除玻璃門上的水珠並開啟抽風，以防潮氣。毛巾可自由使用；離開時，請將用過的毛巾放入洗衣機即可，無須清洗。"},en:{t:"Bathroom",d:"After showering, please squeegee the glass and run the extractor against damp. Towels are yours to use; when you leave, simply place used towels in the washing machine — there is no need to wash them."}},
+{zh:{t:"廚房",d:"冰箱中的食物多可取用，不確定者請先詢問。烹調後請清洗鍋具並擦拭檯面；抽油煙機效能有限，請避免爆炒，鑄鐵鍋與碳鋼鍋請依其說明養護。"},en:{t:"Kitchen",d:"Most of what is in the fridge may be used; please ask about anything uncertain. Wash pans and wipe surfaces after cooking. Extraction is limited, so avoid stir-frying at fierce heat, and care for the cast-iron and carbon-steel pans as described."}},
+{zh:{t:"夜間安靜",d:"大樓隔音平常，晚間十一時後請放輕音量，於陽台交談時亦請低聲。"},en:{t:"Quiet at night",d:"Sound carries readily in this building. Please keep voices low after eleven in the evening, including on the balcony."}},
+{zh:{t:"鑰匙領取與歸還",d:"抵達 check-in 時，請至櫃檯出示證件領取鑰匙。住宿期間鑰匙由您自行保管，外出請隨身攜帶，並確認大門確實關閉；離開時，請將鑰匙交還櫃檯。Wi-Fi 資訊將由 Calee 另行提供，本頁不予刊載。"},en:{t:"Collecting and returning the keys",d:"On arrival, please present identification at the concierge desk to collect the keys. They remain in your keeping throughout your stay; please carry them when going out and ensure the door closes fully. On departure, please return the keys to the concierge desk. Wi-Fi details will be given by Calee separately and do not appear on this page."}}
+];
+window.NOTES=[
+{id:"eta",zh:{t:"ETA 電子旅行授權（台灣訪客）",d:"台灣列於 ETA 名單：費用 £20，效期兩年，僅應於 GOV.UK 或官方應用程式申請，仿冒網站收費可達數倍。請於訂購機票時一併辦理，未持 ETA 者將被拒絕登機。"},en:{t:"ETA (visitors from Taiwan)",d:"Taiwan is on the ETA list: £20, valid for two years, to be obtained only through GOV.UK or the official app, as imitation sites charge several times more. Apply when booking flights; without an ETA, boarding will be refused."}},
+{id:"contactless",zh:{t:"交通付費與尖峰時段",d:"無須購買 Oyster，直接刷 contactless 信用卡或手機即可。Zone 1–2 每日上限 £8.90，全程請使用同一張卡或裝置，進出站皆須感應，切勿購買 £7 紙本單程票。尖峰時段為平日 6:30–9:30 與 16:00–19:00，票價較高且車廂擁擠。週五與週六夜間，部分線路提供通宵 Night Tube；地鐵停駛時可改搭公車，或於 Uber 與 Bolt 之間比價。罷工時有發生，出發前請查閱 TfL。"},en:{t:"Paying for transport, and peak hours",d:"There is no need to buy an Oyster card; simply tap a contactless card or phone. The Zone 1–2 daily cap is £8.90. Use the same card or device throughout, tapping in and out, and never buy the £7 paper single. Peak hours run 6:30–9:30 and 16:00–19:00 on weekdays, when fares are higher and carriages full. On Friday and Saturday nights, Night Tube runs through the night on selected lines; when the Underground is unavailable, take a bus or compare Uber with Bolt. Strikes do occur, so please consult TfL before travelling."}},
+{id:"trains",zh:{t:"火車與機場交通",d:"訂購火車票時，可先於 Trainline 查詢班次與價格，再至營運商的應用程式購票，省下手續費。往返 Heathrow，Calee 首推 Elizabeth line；請留意月台標示，勿誤上 Heathrow Express 的月台。Piccadilly line 雖可直達，速度則從容許多，宜預留充裕時間。"},en:{t:"Trains and the airport",d:"For rail tickets, Calee suggests comparing times and fares on Trainline, then buying through the operator's own app to avoid booking fees. For Heathrow, his first choice is the Elizabeth line; mind the platform signs and do not stray onto the Heathrow Express platform. The Piccadilly line runs direct but at a leisurely pace, so allow ample time."}},
+{id:"payment",zh:{t:"消費與現金",d:"倫敦幾乎處處可刷卡或使用 Apple Pay，現金並非必需。惟約四成商家不接受 American Express，宜另備一張 Visa 或 Mastercard。China Town 部分店家以現金付款或可享有較低價格。"},en:{t:"Payment and cash",d:"Cards and Apple Pay are accepted almost everywhere in London, and cash is seldom necessary. About four in ten merchants do not accept American Express, however, so carry a Visa or Mastercard as well. In Chinatown, paying in cash may occasionally secure a lower price."}},
+{id:"safety",zh:{t:"人身與財物安全",d:"以歐洲大城市而言，倫敦治安屬中上，夜間大致安全。最須提防者為飛車搶奪手機，尤以在路邊邊走邊滑最為危險；請將手機置於靠建築物的一側，過馬路時先看右方。在餐廳，切勿將手機置於餐桌，偶有人以報紙或傳單覆蓋桌面，順手牽走。若遇事故，請以英文大聲呼喊求助。北倫敦與西倫敦較為安靜，東倫敦年輕活潑，南倫敦則相對雜亂，夜間前往宜加留意。"},en:{t:"Personal safety",d:"Among large European cities, London's safety is above average, and the night is generally calm. The chief hazard is the moped phone-snatch, most likely when walking at the kerb while looking at a screen; hold the phone on the building side, and look right first when crossing. In restaurants, never leave a phone on the table, where it may be covered with a newspaper or leaflet and quietly taken. If anything happens, shout loudly in English. North and West London are quieter, East London young and lively, South London somewhat rougher; take greater care there at night."}},
+{id:"plug",zh:{t:"插座 Type G 與 230V 電壓",d:"英國採三腳插頭，插座附有開關，請記得開啟。手機與筆電充電器多為全電壓，僅需轉接頭；台灣 110V 吹風機不可直接使用，請使用寓所內的 Dyson。"},en:{t:"Type G plugs and 230V",d:"British plugs have three pins and sockets carry switches, which must be turned on. Phone and laptop chargers are usually dual-voltage and need only an adapter; a 110V hair dryer from Taiwan must not be used directly — please use the Dyson in the residence."}},
+{id:"tip",zh:{t:"小費",d:"餐廳帳單常已加收 12.5% 服務費，此即小費，無須再付。若未加收，可給予 10–12.5%。於 Pub 吧台點酒則不給小費。"},en:{t:"Tipping",d:"Restaurant bills often include a 12.5% service charge, which is the tip; nothing further is expected. Where it is not included, 10–12.5% is customary. No tip is given at a pub bar."}},
+{id:"emergency",zh:{t:"緊急電話",d:"緊急事故請撥 999，112 亦可接通；非緊急醫療諮詢可撥 NHS 111，免費且全日服務；警察非緊急事務為 101。含醫療保障的旅遊保險不可或缺。"},en:{t:"Emergency numbers",d:"Dial 999 in an emergency, or 112; NHS 111 offers free medical advice around the clock; 101 reaches the police for non-emergencies. Travel insurance with medical cover is essential."}},
+{id:"museums",zh:{t:"博物館免費，惟須預約者眾",d:"國家博物館常設展覽免費。必須預訂免費票者包括 Science Museum、Sky Garden 與 Horizon 22；大英博物館與自然史博物館建議預訂；V&A 與 Tate 則無須預約。"},en:{t:"Free museums, though many require booking",d:"National museums admit visitors to their permanent galleries without charge. Free tickets are mandatory for the Science Museum, Sky Garden and Horizon 22, advisable for the British Museum and Natural History Museum, and unnecessary for the V&A and Tate."}},
+{id:"matchday",zh:{t:"比賽日交通管制",d:"Arsenal 主場日，Holloway Road 站常僅供出站，周邊道路亦可能封閉。請預先查閱賽程與 TfL 狀態，必要時改由 Arsenal 或 Finsbury Park 站進出。"},en:{t:"Match-day disruption",d:"On Arsenal home days, Holloway Road station is often exit-only and surrounding roads may close. Please check fixtures and TfL status in advance, using Arsenal or Finsbury Park instead where necessary."}},
+{id:"weather",zh:{t:"天候與衣著",d:"衣著以分層為宜，並攜帶防水外套。冬季下午四時前即入夜，夏季則至晚間九時後方才天黑，行程安排相去甚遠。天氣晴好時，不妨買些啤酒與點心，至公園草地上曬太陽，這是倫敦人最尋常的享受。"},en:{t:"Weather and dress",d:"Dress in layers and carry a waterproof coat. Darkness falls before four in winter and after nine in summer, which transforms the shape of a day. When the weather is fine, buy beer and something to eat and sit in the sun in a park — among the most ordinary and best of London pleasures."}}
+];
+window.PACKING=[
+{zh:"護照與 ETA 核准證明",en:"Passport and ETA approval"},
+{zh:"contactless 信用卡，供交通感應付費",en:"Contactless card for transport"},
+{zh:"Type G 轉接頭",en:"Type G plug adapter"},
+{zh:"防水外套與分層衣物",en:"Waterproof coat and layers"},
+{zh:"舒適的步行鞋，每日或達兩萬步",en:"Comfortable walking shoes; twenty thousand steps a day is not unusual"},
+{zh:"含醫療保障的旅遊保險",en:"Travel insurance with medical cover"},
+{zh:"行動電源",en:"Power bank"},
+{zh:"輕便小背包，以利景點安檢",en:"A small daypack for security checks"}
+];
+window.RECOMMENDATIONS=[
+{key:"dining",zh:{title:"餐桌之上",items:[
+["Fish & Chips","Calee 的見解頗為明確：此菜宜往 Bath 品嚐，與羅馬浴場同排一日，恰成一趟完整的遠行。"],
+["Sunday Roast","推薦 The Ship Tavern，於週日從容享用一頓傳統烤肉午餐。"],
+["下午茶","Fortnum & Mason 的下午茶最為正統，儀式與茶品皆無可挑剔。"],
+["烤鹿肉","The Pig and Butcher 的季節菜單偶有烤鹿肉，遇上時值得一試。"]]},
+en:{title:"At table",items:[
+["Fish and chips","Calee's view is firm: go to Bath for it, and let the Roman Baths complete the day."],
+["Sunday roast","The Ship Tavern is his recommendation for an unhurried traditional Sunday lunch."],
+["Afternoon tea","Fortnum & Mason offers the most classic form of the ritual, in both ceremony and tea."],
+["Roast venison","The Pig and Butcher serves roast venison as a seasonal dish; when it appears, it is worth ordering."]]}},
+{key:"tea",zh:{title:"茶",items:[
+["Fortnum & Mason","皇室專供的老字號，茶葉與禮盒皆宜自用或贈人。"],
+["Whittard of Chelsea","品項豐富，入門與進階皆可在此尋得合意之茶。"],
+["The East India Company","Calee 大力推薦其伯爵茶，香氣明亮，是他心中的首選。"]]},
+en:{title:"Tea",items:[
+["Fortnum & Mason","The historic house by royal appointment; its teas and gift boxes suit both keeping and giving."],
+["Whittard of Chelsea","A broad range, with something for the novice and the practiced drinker alike."],
+["The East India Company","Calee recommends its Earl Grey without reservation — bright in aroma and his first choice."]]}},
+{key:"theatre",zh:{title:"劇場之夜",items:[
+["音樂劇之選","Phantom of the Opera、Les Misérables、The Book of Mormon、Hamilton 與 The Lion King，皆為 Calee 推薦的長演之作。"],
+["TodayTix Rush","每日上午十時釋出 Rush Ticket，價格優惠，值得準時守候。"],
+["Theatre Monkey","選位前可先查閱 Theatre Monkey 的座位評價，避免視線受阻之位。"]]},
+en:{title:"An evening at the theatre",items:[
+["Musicals to consider","The Phantom of the Opera, Les Misérables, The Book of Mormon, Hamilton and The Lion King are Calee's recommendations among the long-running productions."],
+["TodayTix Rush","Rush tickets are released at ten each morning at favourable prices and reward punctuality."],
+["Theatre Monkey","Consult Theatre Monkey's seat reviews before choosing, so as to avoid a restricted view."]]}},
+{key:"shopping",zh:{title:"購物",items:[
+["Outlet 一日行","Bicester Village 距倫敦約一小時火車，品牌齊全；市內則有 Battersea Power Station 與 Wembley Designer Outlet 可供選擇。"],
+["精品街道","Regent Street、Oxford Street 與 New Bond Street 相連成片，精品與百貨皆集中於此。"],
+["百貨公司","Harrods、Liberty 與 Selfridges 各具性格，即使不購物，建築與陳設亦值得一觀。"]]},
+en:{title:"Shopping",items:[
+["Outlet excursions","Bicester Village is about an hour by train and comprehensively stocked; within London, Battersea Power Station and Wembley Designer Outlet offer alternatives."],
+["The great shopping streets","Regent Street, Oxford Street and New Bond Street form a continuous quarter of boutiques and department stores."],
+["Department stores","Harrods, Liberty and Selfridges each have a distinct character; even without buying, their buildings and displays repay a visit."]]}}
+];
+</script>
+<script>
+(function(){
+"use strict";
+var lang="zh";try{lang=localStorage.getItem("calee-lang")||"zh"}catch(e){}
+function sget(k){try{return localStorage.getItem("calee-"+k)}catch(e){return null}} function sset(k,v){try{localStorage.setItem("calee-"+k,v)}catch(e){}}
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function t(k){return (window.I18N[lang]&&window.I18N[lang][k])||k}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* reveal + parallax */
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.06}):null;
+function revealScan(){$$(".reveal:not(.in)").forEach(function(el){if(io)io.observe(el);else el.classList.add("in")})}
+if(!reduced){
+  var ticking=false;
+  window.addEventListener("scroll",function(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      $$(".hero").forEach(function(h){
+        var r=h.getBoundingClientRect();
+        if(r.bottom>0&&r.top<window.innerHeight)h.style.setProperty("--parallax",Math.round(-r.top*.12)+"px");
+      });
+      ticking=false;
+    });
+  },{passive:true});
+}
+
+/* language */
+function applyLang(){
+  document.documentElement.lang=lang==="zh"?"zh-Hant":"en";
+  document.title=lang==="zh"?"倫敦寓所 · 迎賓手冊":"The London Residence · Guest Handbook";
+  $$("[data-i18n]").forEach(function(el){el.textContent=t(el.dataset.i18n)});
+  $$("[data-i18n-ph]").forEach(function(el){el.placeholder=t(el.dataset.i18nPh)});
+  $("#langBtn").textContent=t("langBtn");
+  renderAll();
+}
+$("#langBtn").addEventListener("click",function(){lang=lang==="zh"?"en":"zh";try{localStorage.setItem("calee-lang",lang)}catch(e){}applyLang();if(window.__refreshExtras)window.__refreshExtras()});
+
+/* ---------- furniture ---------- */
+var roomFilter="all",furnQuery="",selectedFurn=null;
+function furnIndex(f){return window.FURNITURE.indexOf(f)+1}
+function pad(n){return (n<10?"0":"")+n}
+function highlightRoom(room){
+  $$("[data-room-shape]").forEach(function(s){s.classList.toggle("hl",!!room&&s.dataset.roomShape===room)});
+}
+function showFurn(id,scroll){
+  selectedFurn=id;
+  var f=window.FURNITURE.filter(function(x){return x.id===id})[0],box=$("#furnDetail");
+  if(!f||!box)return;
+  box.innerHTML='<div class="detail-inner"><div class="room">'+esc(window.ROOMS[lang][f.room])+' · <span class="idx">No. '+pad(furnIndex(f))+'</span></div><h3>'+esc(f[lang].name)+'</h3><p>'+esc(f[lang].desc)+"</p></div>";
+  highlightRoom(f.room);
+  $$(".hotspot").forEach(function(h){h.classList.toggle("active",h.dataset.furn===id)});
+  $$("#furnList .furn").forEach(function(b){b.classList.toggle("active",b.dataset.furn===id)});
+  if(scroll&&window.innerWidth<901)box.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
+}
+function showFurnDefault(){
+  var box=$("#furnDetail");if(!box)return;
+  box.innerHTML='<div class="detail-inner"><div class="room">'+esc(t("detailDefaultRoom"))+'</div><h3>'+esc(t("detailDefaultTitle"))+'</h3><p>'+esc(t("detailDefaultBody"))+"</p></div>";
+}
+function furnMatches(f){
+  if(roomFilter!=="all"&&f.room!==roomFilter)return false;
+  if(furnQuery){
+    var hay=(f.zh.name+f.en.name+f.zh.desc+f.en.desc+f.id).toLowerCase();
+    if(hay.indexOf(furnQuery.toLowerCase())<0)return false;
+  }
+  return true;
+}
+function renderFurniture(){
+  var list=$("#furnList");if(!list)return;
+  var items=window.FURNITURE.filter(furnMatches);
+  list.innerHTML=items.map(function(f){
+    return '<button class="furn'+(f.id===selectedFurn?" active":"")+'" data-furn="'+f.id+'"><span class="n">'+pad(furnIndex(f))+'</span><b>'+esc(f[lang].name)+'</b><span>'+esc(window.ROOMS[lang][f.room])+"</span></button>";
+  }).join("")||'<p class="hint" style="padding:18px 2px">'+esc(t("noResult"))+"</p>";
+  $$("[data-furn]",list).forEach(function(b){
+    b.addEventListener("click",function(){showFurn(b.dataset.furn,true)});
+    b.addEventListener("mouseenter",function(){
+      var f=window.FURNITURE.filter(function(x){return x.id===b.dataset.furn})[0];
+      if(f)highlightRoom(f.room);
+    });
+    b.addEventListener("mouseleave",function(){
+      var f=window.FURNITURE.filter(function(x){return x.id===selectedFurn})[0];
+      highlightRoom(f?f.room:(roomFilter!=="all"?roomFilter:null));
+    });
+  });
+  var plan=$("#plan");
+  $$(".hotspot",plan).forEach(function(h){h.remove()});
+  window.FURNITURE.forEach(function(f){
+    var b=document.createElement("button");
+    var visible=furnMatches(f);
+    b.className="hotspot"+(f.id===selectedFurn?" active":"")+(visible?"":" dim");
+    b.dataset.furn=f.id;b.style.left=f.x+"%";b.style.top=f.y+"%";
+    b.setAttribute("aria-label",f[lang].name);
+    b.innerHTML=pad(furnIndex(f))+'<span class="tip">'+esc(f[lang].name)+"</span>";
+    b.addEventListener("click",function(){showFurn(f.id,true)});
+    b.addEventListener("mouseenter",function(){highlightRoom(f.room)});
+    b.addEventListener("focus",function(){highlightRoom(f.room)});
+    b.addEventListener("mouseleave",function(){
+      var s=window.FURNITURE.filter(function(x){return x.id===selectedFurn})[0];
+      highlightRoom(s?s.room:(roomFilter!=="all"?roomFilter:null));
+    });
+    plan.appendChild(b);
+  });
+  if(selectedFurn)showFurn(selectedFurn,false);
+  else{showFurnDefault();highlightRoom(roomFilter!=="all"?roomFilter:null)}
+}
+function renderHomeNotes(){
+  var box=$("#homeNotes");if(!box)return;
+  box.innerHTML=window.HOME_NOTES.map(function(n){
+    return '<div class="note reveal"><h3>'+esc(n[lang].t)+"</h3><p>"+esc(n[lang].d)+"</p></div>";
+  }).join("");
+}
+$$("[data-room]").forEach(function(b){
+  b.addEventListener("click",function(){
+    roomFilter=b.dataset.room;
+    $$("[data-room]").forEach(function(x){x.classList.toggle("active",x===b)});
+    renderFurniture();
+  });
+});
+$("#furnSearch").addEventListener("input",function(e){furnQuery=e.target.value.trim();renderFurniture()});
+
+/* ---------- places ---------- */
+var scenario="all",zoneFilter="all",onlyFree=false,onlyBooking=false,placeQuery="";
+var trip=[],expanded={},highlightedPlace=null;
+function placeMatches(p){
+  if(zoneFilter!=="all"&&p.zone!==zoneFilter)return false;
+  if(scenario==="oneday"&&p.tags.indexOf("oneday")<0)return false;
+  if(scenario==="rain"&&p.tags.indexOf("rain")<0)return false;
+  if(scenario==="first"&&p.tags.indexOf("first")<0)return false;
+  if(scenario==="near"&&!(p.zone==="walk"||p.tags.indexOf("near")>=0))return false;
+  if(onlyFree&&!p.free)return false;
+  if(onlyBooking&&!p.booking)return false;
+  if(placeQuery){
+    var hay=(p.zh.name+p.en.name+p.zh.desc+p.en.desc).toLowerCase();
+    if(hay.indexOf(placeQuery.toLowerCase())<0)return false;
+  }
+  return true;
+}
+function zoneLabel(z){return t(z==="day"?"daytrip":z)}
+function renderPlaces(){
+  var grid=$("#placeGrid");if(!grid)return;
+  var list=window.PLACES.filter(placeMatches);
+  $("#resultCount").textContent=t("resultCount").replace("{n}",list.length);
+  grid.innerHTML=list.map(function(p,i){
+    var d=p[lang],inTrip=trip.indexOf(p.id)>=0,open=!!expanded[p.id];
+    return '<article class="card'+(open?" open":"")+(highlightedPlace===p.id?" hl":"")+'" data-place="'+p.id+'" style="animation-delay:'+(reduced?0:i*45)+'ms">'
+      +'<div class="zone-line"><span class="card-no">'+pad(i+1)+'</span>'+esc(zoneLabel(p.zone))+"</div>"
+      +"<h3>"+esc(d.name)+"</h3><p>"+esc(d.desc)+"</p>"
+      +'<div class="tags">'+(p.free?'<span class="free">'+esc(t("free"))+"</span>":"")+(p.booking?'<span class="book">'+esc(t("booking"))+"</span>":"")+"</div>"
+      +'<div class="expand"><div><div class="meta">'
+      +"<div><b>"+esc(t("transport"))+"</b>"+esc(d.transport)+"</div>"
+      +"<div><b>"+esc(t("price"))+"</b>"+esc(d.price)+"</div>"
+      +"<div><b>"+esc(t("bookTip"))+"</b>"+esc(d.book)+"</div>"
+      +"</div></div></div>"
+      +'<div class="card-actions"><button class="textbtn" data-expand="'+p.id+'" aria-expanded="'+open+'">'+esc(open?t("collapse"):t("details"))+'<span class="chev">⌄</span></button>'
+      +'<button class="addbtn'+(inTrip?" added":"")+'" data-add="'+p.id+'">'+esc(inTrip?t("inTrip"):t("addTrip"))+"</button></div></article>";
+  }).join("")||'<p class="hint" style="grid-column:1/-1;padding:28px 4px">'+esc(t("noResult"))+"</p>";
+  $$("[data-expand]",grid).forEach(function(b){
+    b.addEventListener("click",function(){
+      var id=b.dataset.expand;expanded[id]=!expanded[id];
+      var card=b.closest(".card");card.classList.toggle("open",expanded[id]);
+      b.setAttribute("aria-expanded",expanded[id]);
+      b.firstChild.textContent=expanded[id]?t("collapse"):t("details");
+    });
+  });
+  $$("[data-add]",grid).forEach(function(b){
+    b.addEventListener("click",function(){
+      var id=b.dataset.add,i=trip.indexOf(id);
+      if(i>=0)trip.splice(i,1);else trip.push(id);
+      renderPlaces();renderTrip();
+    });
+  });
+}
+function renderPlacesAnimated(){
+  var grid=$("#placeGrid");if(!grid||reduced){renderPlaces();return}
+  grid.classList.add("fading");
+  setTimeout(function(){renderPlaces();grid.classList.remove("fading")},240);
+}
+function syncCircles(){
+  $$("#circles .circle").forEach(function(c){
+    c.classList.toggle("active",zoneFilter===c.dataset.zone);
+    c.setAttribute("aria-pressed",zoneFilter===c.dataset.zone);
+  });
+  $$("[data-count]").forEach(function(el){
+    var n=window.PLACES.filter(function(p){return p.zone===el.dataset.count}).length;
+    el.textContent=n+" "+t("placesUnit");
+  });
+}
+$$("#circles .circle").forEach(function(c){
+  c.addEventListener("click",function(){
+    zoneFilter=(zoneFilter===c.dataset.zone)?"all":c.dataset.zone;
+    syncCircles();renderPlacesAnimated();
+    if(zoneFilter!=="all")$("#places").scrollIntoView({behavior:reduced?"auto":"smooth"});
+  });
+});
+$$("[data-scenario]").forEach(function(b){
+  b.addEventListener("click",function(){
+    scenario=b.dataset.scenario;
+    if(scenario==="all"){zoneFilter="all";syncCircles()}
+    $$("[data-scenario]").forEach(function(x){x.classList.toggle("active",x===b)});
+    renderPlacesAnimated();
+  });
+});
+$("#filterFree").addEventListener("click",function(){onlyFree=!onlyFree;this.classList.toggle("active",onlyFree);renderPlacesAnimated()});
+$("#filterBooking").addEventListener("click",function(){onlyBooking=!onlyBooking;this.classList.toggle("active",onlyBooking);renderPlacesAnimated()});
+$("#placeSearch").addEventListener("input",function(e){placeQuery=e.target.value.trim();renderPlaces()});
+
+/* map index */
+function renderMap(){
+  var el=$("#map");if(!el)return;
+  el.innerHTML='<div class="home-line">'+esc(t("homeLine"))+"</div><ul>"
+    +window.PLACES.map(function(p){
+      return '<li data-map-place="'+p.id+'" class="'+(highlightedPlace===p.id?"hl":"")+'" tabindex="0"><span class="z">'+esc(zoneLabel(p.zone))+"</span>"+esc(p[lang].name)+"<br><small>"+esc(p[lang].transport)+"</small></li>";
+    }).join("")+"</ul>";
+  $$("[data-map-place]",el).forEach(function(li){
+    function go(){
+      var id=li.dataset.mapPlace;
+      highlightedPlace=id;expanded[id]=true;
+      scenario="all";zoneFilter="all";onlyFree=false;onlyBooking=false;placeQuery="";
+      $("#placeSearch").value="";
+      $$("[data-scenario]").forEach(function(x){x.classList.toggle("active",x.dataset.scenario==="all")});
+      $("#filterFree").classList.remove("active");$("#filterBooking").classList.remove("active");
+      syncCircles();renderPlaces();renderMap();
+      var card=document.querySelector('[data-place="'+id+'"]');
+      if(card)card.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+    }
+    li.addEventListener("click",go);
+    li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+  });
+}
+
+/* ---------- itinerary ---------- */
+function renderTrip(){
+  var box=$("#tripList"),ov=$("#tripOverview");if(!box)return;
+  var chosen=trip.map(function(id){return window.PLACES.filter(function(p){return p.id===id})[0]}).filter(Boolean);
+  var zones={};chosen.forEach(function(p){zones[p.zone]=1});
+  ov.innerHTML=
+    "<div><span>"+esc(t("ovPlaces"))+"</span><b>"+chosen.length+"</b></div>"
+    +"<div><span>"+esc(t("ovFree"))+"</span><b>"+chosen.filter(function(p){return p.free}).length+"</b></div>"
+    +"<div><span>"+esc(t("ovBooking"))+"</span><b>"+chosen.filter(function(p){return p.booking}).length+"</b></div>"
+    +"<div><span>"+esc(t("ovZones"))+"</span><b>"+Object.keys(zones).length+"</b></div>";
+  if(!chosen.length){box.innerHTML='<p class="hint" style="padding:18px 2px">'+esc(t("itineraryEmpty"))+"</p>";return}
+  box.innerHTML='<ol class="trip-list">'+chosen.map(function(p,i){
+    return '<li draggable="true" data-trip="'+p.id+'"><span class="n">'+pad(i+1)+'</span><span><b>'+esc(p[lang].name)+"</b><small>"+esc(zoneLabel(p.zone))+" · "+esc(p[lang].transport)+'</small></span>'
+      +'<span class="trip-tools"><button data-move="-1" data-id="'+p.id+'" aria-label="'+esc(t("moveUp"))+'">↑</button>'
+      +'<button data-move="1" data-id="'+p.id+'" aria-label="'+esc(t("moveDown"))+'">↓</button>'
+      +'<button data-remove="'+p.id+'" aria-label="'+esc(t("remove"))+'">×</button></span></li>';
+  }).join("")+"</ol>";
+  $$("[data-move]",box).forEach(function(b){
+    b.addEventListener("click",function(){
+      var i=trip.indexOf(b.dataset.id),j=i+parseInt(b.dataset.move,10);
+      if(j<0||j>=trip.length)return;
+      var tmp=trip[i];trip[i]=trip[j];trip[j]=tmp;renderTrip();
+    });
+  });
+  $$("[data-remove]",box).forEach(function(b){
+    b.addEventListener("click",function(){
+      trip=trip.filter(function(id){return id!==b.dataset.remove});
+      renderTrip();renderPlaces();
+    });
+  });
+  var dragId=null;
+  $$(".trip-list li",box).forEach(function(li){
+    li.addEventListener("dragstart",function(){dragId=li.dataset.trip;li.classList.add("dragging")});
+    li.addEventListener("dragend",function(){li.classList.remove("dragging");$$(".trip-list li",box).forEach(function(x){x.classList.remove("dragover")})});
+    li.addEventListener("dragover",function(e){e.preventDefault();li.classList.add("dragover")});
+    li.addEventListener("dragleave",function(){li.classList.remove("dragover")});
+    li.addEventListener("drop",function(e){
+      e.preventDefault();li.classList.remove("dragover");
+      var target=li.dataset.trip;
+      if(!dragId||dragId===target)return;
+      trip=trip.filter(function(id){return id!==dragId});
+      trip.splice(trip.indexOf(target),0,dragId);
+      dragId=null;renderTrip();
+    });
+  });
+}
+$("#clearTrip").addEventListener("click",function(){trip=[];renderTrip();renderPlaces()});
+$("#copyTrip").addEventListener("click",function(){
+  var btn=this;
+  var text=trip.map(function(id,i){
+    var p=window.PLACES.filter(function(x){return x.id===id})[0];
+    return p?(i+1)+". "+p[lang].name+" — "+p[lang].transport:"";
+  }).join("\n");
+  if(navigator.clipboard&&text)navigator.clipboard.writeText(text).then(function(){
+    btn.textContent=t("copied");setTimeout(function(){btn.textContent=t("copyTrip")},1800);
+  });
+});
+
+/* recommendations */
+function renderRecs(){
+  var box=$("#recGrid");if(!box)return;
+  box.innerHTML=window.RECOMMENDATIONS.map(function(r){
+    var d=r[lang];
+    return '<div class="rec reveal"><h3>'+esc(d.title)+"</h3><dl>"
+      +d.items.map(function(it){return "<div><dt>"+esc(it[0])+"</dt><dd>"+esc(it[1])+"</dd></div>"}).join("")
+      +"</dl></div>";
+  }).join("");
+}
+
+/* checklists */
+function renderChecklist(boxId,items,storeKey,getTitle,getDesc){
+  var box=$(boxId);if(!box)return;
+  var state=JSON.parse(sget(storeKey)||"{}");
+  box.innerHTML=items.map(function(n,i){
+    var id=n.id||("item"+i),done=!!state[id];
+    return '<div class="note reveal'+(done?" done":"")+'"><label><input type="checkbox" data-check="'+id+'"'+(done?" checked":"")+'><span><h3>'+esc(getTitle(n))+"</h3>"+(getDesc(n)?"<p>"+esc(getDesc(n))+"</p>":"")+"</span></label></div>";
+  }).join("");
+  $$("[data-check]",box).forEach(function(c){
+    c.addEventListener("change",function(){
+      var st=JSON.parse(sget(storeKey)||"{}");
+      st[c.dataset.check]=c.checked;sset(storeKey,JSON.stringify(st));
+      c.closest(".note").classList.toggle("done",c.checked);
+      updateProgress(boxId,items.length,storeKey);
+    });
+  });
+  updateProgress(boxId,items.length,storeKey);
+}
+function updateProgress(boxId,total,storeKey){
+  var bar=$(boxId+"Progress"),label=$(boxId+"ProgressLabel");if(!bar)return;
+  var st=JSON.parse(sget(storeKey)||"{}");
+  var done=Object.keys(st).filter(function(k){return st[k]}).length;
+  bar.style.width=(total?Math.round(done/total*100):0)+"%";
+  if(label)label.textContent=t("progressText").replace("{done}",done).replace("{total}",total);
+}
+
+function renderAll(){
+  renderFurniture();renderHomeNotes();
+  syncCircles();renderPlaces();renderMap();renderTrip();renderRecs();
+  var _w=$("#weather");if(_w)_w.textContent=t("weatherBody");
+  renderChecklist("#notesList",window.NOTES,"notes",function(n){return n[lang].t},function(n){return n[lang].d});
+  renderChecklist("#packingList",window.PACKING.map(function(p,i){return{id:"pack"+i,zh:p.zh,en:p.en}}),"packing",function(n){return n[lang]},function(){return""});
+  revealScan();
+}
+
+/* top switch + bottom nav active state */
+$$("[data-switch]").forEach(function(a){
+  a.addEventListener("click",function(){
+    $$("[data-switch]").forEach(function(x){x.classList.toggle("active",x===a)});
+  });
+});
+if("IntersectionObserver" in window){
+  var swIO=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting)$$("[data-switch]").forEach(function(x){x.classList.toggle("active",x.dataset.switch===e.target.id)});
+    });
+  },{rootMargin:"-35% 0px -55% 0px"});
+  ["welcome","london"].forEach(function(id){var el=document.getElementById(id);if(el)swIO.observe(el)});
+  var navIO=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting)$$(".bottomnav a").forEach(function(x){x.classList.toggle("active",x.dataset.nav===e.target.id)});
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  ["welcome","places","house","notes"].forEach(function(id){var el=document.getElementById(id);if(el)navIO.observe(el)});
+}
+applyLang();
+})();
+</script>
+</body>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+"use strict";
+function curLang(){try{return localStorage.getItem("calee-lang")||"zh"}catch(e){return "zh"}}
+/* Leaflet map (London page only) */
+var mapEl=document.getElementById("leafletMap");
+if(mapEl&&window.L&&window.PLACES){
+  var map=L.map("leafletMap",{scrollWheelZoom:false}).setView(window.HOME_AREA,12);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  L.circle(window.HOME_AREA,{radius:1200,color:"#7A5E2E",weight:1,fillOpacity:.05}).addTo(map);
+  L.circle(window.HOME_AREA,{radius:3500,color:"#7A5E2E",weight:1,fillOpacity:.03}).addTo(map);
+  L.marker(window.HOME_AREA).addTo(map).bindPopup(curLang()==="zh"?"寓所一帶 · Holloway":"The residence area · Holloway");
+  window.PLACES.forEach(function(p){
+    var c=window.PLACE_COORDS[p.id];if(!c)return;
+    var mk=L.circleMarker(c,{radius:7,color:"#2F4A3C",weight:2,fillColor:"#FFFDF8",fillOpacity:1}).addTo(map);
+    mk.bindPopup("<b>"+p[curLang()].name+"</b><br>"+p[curLang()].transport);
+    mk.on("click",function(){var card=document.querySelector('[data-place="'+p.id+'"]');if(card){card.scrollIntoView({behavior:"smooth",block:"center"});card.classList.add("open")}});
+  });
+}
+/* Open-Meteo live weather (London page only) */
+function loadWeather(){
+  var el=document.getElementById("weatherLive");if(!el)return;
+  var zh=curLang()==="zh";
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=51.55&longitude=-0.11&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FLondon&forecast_days=5")
+  .then(function(r){return r.json()}).then(function(d){
+    if(!d.daily)return;
+    var days=zh?["週日","週一","週二","週三","週四","週五","週六"]:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    el.innerHTML=d.daily.time.map(function(t,i){
+      var dt=new Date(t+"T12:00:00");
+      return "<span style='display:inline-block;margin:0 18px 8px 0'><b>"+(i===0?(zh?"今日":"Today"):days[dt.getDay()])+"</b> "+Math.round(d.daily.temperature_2m_min[i])+"–"+Math.round(d.daily.temperature_2m_max[i])+"°C"+(d.daily.precipitation_probability_max[i]!=null?" · "+(zh?"降雨":"rain")+" "+d.daily.precipitation_probability_max[i]+"%":"")+"</span>";
+    }).join("");
+  }).catch(function(){el.textContent="";});
+}
+window.__refreshExtras=loadWeather;
+loadWeather();
+})();
+</script>
+</body>
+</html>
