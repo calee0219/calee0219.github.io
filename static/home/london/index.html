@@ -353,13 +353,20 @@ footer{text-align:center;background:transparent;color:var(--muted);font-size:.85
     <div class="rec-grid" id="recGrid"></div>
   </section>
 
+
+  <section id="season">
+    <div class="sec-head reveal"><span class="no">No. 06</span><h2 data-i18n="seasonTitle">歲末年初 · 12月29日至1月2日</h2></div>
+    <p class="hint reveal" data-i18n="seasonHint"></p>
+    <div class="rec-grid" id="seasonGrid"></div>
+  </section>
+
   <section>
-    <div class="sec-head reveal"><span class="no">No. 06</span><h2 data-i18n="weatherTitle">天候與衣著</h2></div>
+    <div class="sec-head reveal"><span class="no">No. 07</span><h2 data-i18n="weatherTitle">天候與衣著</h2></div>
     <div class="panel"><p class="weather-text" id="weatherLive" style="margin-bottom:12px"></p><p class="weather-text" id="weather"></p></div>
   </section>
 
   <section id="notes">
-    <div class="sec-head reveal"><span class="no">No. 07</span><h2 data-i18n="notesTitle">啟程之前</h2></div>
+    <div class="sec-head reveal"><span class="no">No. 08</span><h2 data-i18n="notesTitle">啟程之前</h2></div>
     <p class="hint reveal" data-i18n="notesHint"></p>
     <div class="progress"><i id="notesListProgress"></i></div>
     <p class="progress-label" id="notesListProgressLabel"></p>
@@ -367,7 +374,7 @@ footer{text-align:center;background:transparent;color:var(--muted);font-size:.85
   </section>
 
   <section>
-    <div class="sec-head reveal"><span class="no">No. 08</span><h2 data-i18n="packingTitle">行囊清單</h2></div>
+    <div class="sec-head reveal"><span class="no">No. 09</span><h2 data-i18n="packingTitle">行囊清單</h2></div>
     <div class="progress"><i id="packingListProgress"></i></div>
     <p class="progress-label" id="packingListProgressLabel"></p>
     <div class="notes-grid" id="packingList"></div>
@@ -418,7 +425,7 @@ zh:{
  ovPlaces:"地點",ovFree:"免費入場",ovBooking:"須預約",ovZones:"涵蓋距離圈",
  moveUp:"上移",moveDown:"下移",remove:"移除",
  notesTitle:"啟程之前",notesHint:"逐項確認，待全數完成後再行啟程。",
- packingTitle:"行囊清單",weatherTitle:"天候與衣著",recTitle:"Calee 的私房推薦",recHint:"以下為 Calee 多年居倫敦的個人之選：餐桌、茶、劇場與購物，皆經親身驗證，供諸位參考。",
+ packingTitle:"行囊清單",weatherTitle:"天候與衣著",seasonTitle:"歲末年初 · 12月29日至1月2日",seasonHint:"第一批朋友來訪期間的逐日提醒：比賽、地鐵營運、跨年煙火與博物館假期開放時間。出門前請再查 TfL 即時資訊。",recTitle:"Calee 的私房推薦",recHint:"以下為 Calee 多年居倫敦的個人之選：餐桌、茶、劇場與購物，皆經親身驗證，供諸位參考。",
  weatherBody:"倫敦天候多變，同一日內或有四季之感。出門前請查閱天氣預報，衣著以分層為宜，並攜帶防水外套。冬季約於下午四時入夜，夏季則至晚間九時後方才天黑，安排行程時宜將日照納入考量。若遇雨日，可選用上方「雨日之選」，將一日交予博物館。",
  progressText:"已完成 {done} / {total}",
  navHome:"寓所",navPlaces:"倫敦",navHouse:"平面",navNotes:"須知",
@@ -457,7 +464,7 @@ en:{
  ovPlaces:"Places",ovFree:"Free admission",ovBooking:"To book",ovZones:"Circles covered",
  moveUp:"Move up",moveDown:"Move down",remove:"Remove",
  notesTitle:"Before departure",notesHint:"Please confirm each item in turn before setting out.",
- packingTitle:"Packing list",weatherTitle:"Weather and dress",recTitle:"Calee’s personal recommendations",recHint:"What follows is Calee’s own selection from years of living in London — table, tea, theatre and shopping, each tried and trusted.",
+ packingTitle:"Packing list",weatherTitle:"Weather and dress",seasonTitle:"Year’s End · 29 December to 2 January",seasonHint:"Day-by-day notes for the first visit of the season: fixtures, Tube services, New Year fireworks and museum holiday hours. Please check TfL live updates before setting out.",recTitle:"Calee’s personal recommendations",recHint:"What follows is Calee’s own selection from years of living in London — table, tea, theatre and shopping, each tried and trusted.",
  weatherBody:"London weather is changeable, and a single day may hold something of all four seasons. Please consult the forecast before leaving, dress in layers, and carry a waterproof coat. In winter darkness falls by about four in the afternoon; in summer light remains past nine in the evening, and the hours of daylight are worth weighing when planning. On a rainy day, the selection above will happily give the hours to the museums.",
  progressText:"{done} of {total} complete",
  navHome:"Residence",navPlaces:"London",navHouse:"Plan",navNotes:"Notes",
@@ -570,6 +577,40 @@ en:{title:"Shopping",items:[
 ["Outlet excursions","Bicester Village is about an hour by train and comprehensively stocked; within London, Battersea Power Station and Wembley Designer Outlet offer alternatives."],
 ["The great shopping streets","Regent Street, Oxford Street and New Bond Street form a continuous quarter of boutiques and department stores."],
 ["Department stores","Harrods, Liberty and Selfridges each have a distinct character; even without buying, their buildings and displays repay a visit."]]}}
+];
+window.SEASON=[
+{zh:{title:"12月29日（二）至30日（三）",items:[
+["地鐵","大致正常營運。Piccadilly line 進市中心與前往 Heathrow 皆無影響；Heathrow Express 12月26至30日停駛，抵達請改搭 Piccadilly line 或 Elizabeth line。此期間無罷工。"],
+["比賽","12月29日 19:30 Tottenham 對 Brighton；12月30日 19:30 Fulham 對 Arsenal（客場倫敦德比）與 Crystal Palace 對 Bournemouth。主場票多須會員 ballot，公開購票機會有限。"],
+["市集與樂園","Winter Wonderland（Hyde Park）開放至1月3日，入場須預訂時段票；Southbank Winter Market 至1月4日（12月31日休市）。"]]},
+en:{title:"Tuesday 29 to Wednesday 30 December",items:[
+["Tube","Services run largely as normal. The Piccadilly line to the centre and to Heathrow is unaffected; Heathrow Express is suspended from 26 to 30 December, so please use the Piccadilly or Elizabeth line on arrival. No strikes fall in this period."],
+["Football","Tottenham v Brighton at 19:30 on 29 December; Fulham v Arsenal, a London derby away from home, and Crystal Palace v Bournemouth at 19:30 on 30 December. Home tickets generally require a member ballot, with little public sale."],
+["Markets and fair","Winter Wonderland in Hyde Park runs until 3 January, with timed entry tickets; the Southbank Winter Market runs until 4 January, closed on 31 December."]]}},
+{zh:{title:"12月31日（四）跨年夜",items:[
+["地鐵通宵","大多數 TfL 服務通宵營運，包括地鐵、Overground、Elizabeth line、DLR 與公車，但並非免費，維持正常票價與每日上限。市中心車站可能臨時關閉或僅供出站，河岸周邊道路自14:00起管制。"],
+["跨年煙火","London Eye 河岸煙火全票制，無免費觀賞區：A區 £55、B區 £40；倫敦居民價 £35／£20（須以倫敦郵遞區號驗證，每單上限四張），僅於 Ticketmaster 售票，宜及早購買。Primrose Hill 跨年期間封閉。"],
+["博物館","British Museum 10:00–17:00；National Gallery 與 Tate Modern 10:00–18:00；Natural History Museum 10:00–17:50；British Library 提早於17:00關閉。"]]},
+en:{title:"Thursday 31 December · New Year\u2019s Eve",items:[
+["Tube through the night","Most TfL services run through the night — Tube, Overground, Elizabeth line, DLR and buses — but travel is not free; normal fares and daily caps apply. Central stations may close temporarily or become exit-only, and roads near the river are controlled from 14:00."],
+["Fireworks","The riverside fireworks by the London Eye are fully ticketed, with no free viewing area: Area A £55, Area B £40; London resident prices £35 / £20 with postcode verification, up to four tickets per order, sold only through Ticketmaster and best bought early. Primrose Hill is closed over New Year."],
+["Museums","British Museum 10:00–17:00; National Gallery and Tate Modern 10:00–18:00; Natural History Museum 10:00–17:50; British Library closes early at 17:00."]]}},
+{zh:{title:"1月1日（五）元旦",items:[
+["博物館開閉","British Museum 10:00–17:00（無週五晚間延長）；Natural History Museum、Science Museum、V&A 與 Tate Modern 開放。National Gallery、Tower of London、Borough Market 與 British Library 本日關閉。免費館人潮較多，建議預訂免費時段票並於開門時前往。"],
+["London Parade","13:00–16:30 自 Piccadilly 行至 Whitehall，路邊免費觀看，市中心道路與公車受影響。"],
+["地鐵","銀行假期班次；1月1日夜至1月2日無 Night Tube。出門前請以 TfL Go 查詢。"]]},
+en:{title:"Friday 1 January · New Year\u2019s Day",items:[
+["Museums open and closed","British Museum 10:00–17:00, without the usual Friday late opening; the Natural History Museum, Science Museum, V&A and Tate Modern are open. The National Gallery, Tower of London, Borough Market and British Library are closed. Free museums are busy, so book free timed tickets and arrive at opening."],
+["London Parade","From 13:00 to 16:30 between Piccadilly and Whitehall, free to watch from the pavement; central roads and buses are affected."],
+["Tube","A bank-holiday service, with no Night Tube on the night of 1 to 2 January. Please check TfL Go before setting out."]]}},
+{zh:{title:"1月2日（六）主場比賽日",items:[
+["Arsenal 主場","15:00 Emirates Stadium，Arsenal 對 Ipswich Town。比賽日 Holloway Road 站賽前僅供出站、賽後關站約九十分鐘，Drayton Park 站關閉，周邊道路實施車輛管制。"],
+["離開安排","若本日前往機場或車站，請避開13:30–15:30進站與16:45–18:30散場尖峰，改用 Highbury & Islington 或 Finsbury Park，或提早步行出發。"],
+["地鐵","大致正常營運；Congestion Charge 自本日起恢復。"]]},
+en:{title:"Saturday 2 January · Home match day",items:[
+["Arsenal at home","Arsenal v Ipswich Town at Emirates Stadium, kick-off 15:00. Holloway Road station is exit-only before the match and closes for about ninety minutes afterwards; Drayton Park station is closed and nearby roads are controlled."],
+["Departures","If leaving for an airport or station today, avoid the 13:30–15:30 arrival peak and the 16:45–18:30 dispersal; use Highbury & Islington or Finsbury Park instead, or set out early on foot."],
+["Tube","Services run largely as normal; the Congestion Charge resumes today."]]}}
 ];
 </script>
 <script>
@@ -872,6 +913,17 @@ function renderRecs(){
   }).join("");
 }
 
+/* season */
+function renderSeason(){
+  var box=$("#seasonGrid");if(!box)return;
+  box.innerHTML=window.SEASON.map(function(r){
+    var d=r[lang];
+    return '<div class="rec reveal"><h3>'+esc(d.title)+"</h3><dl>"
+      +d.items.map(function(it){return "<div><dt>"+esc(it[0])+"</dt><dd>"+esc(it[1])+"</dd></div>"}).join("")
+      +"</dl></div>";
+  }).join("");
+}
+
 /* checklists */
 function renderChecklist(boxId,items,storeKey,getTitle,getDesc){
   var box=$(boxId);if(!box)return;
@@ -900,7 +952,7 @@ function updateProgress(boxId,total,storeKey){
 
 function renderAll(){
   renderFurniture();renderHomeNotes();
-  syncCircles();renderPlaces();renderMap();renderTrip();renderRecs();
+  syncCircles();renderPlaces();renderMap();renderTrip();renderRecs();renderSeason();
   var _w=$("#weather");if(_w)_w.textContent=t("weatherBody");
   renderChecklist("#notesList",window.NOTES,"notes",function(n){return n[lang].t},function(n){return n[lang].d});
   renderChecklist("#packingList",window.PACKING.map(function(p,i){return{id:"pack"+i,zh:p.zh,en:p.en}}),"packing",function(n){return n[lang]},function(){return""});
