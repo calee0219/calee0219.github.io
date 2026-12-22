@@ -732,7 +732,7 @@ $$("[data-room]").forEach(function(b){
     renderFurniture();
   });
 });
-$("#furnSearch").addEventListener("input",function(e){furnQuery=e.target.value.trim();renderFurniture()});
+var _el=document.querySelector("#furnSearch");if(_el)_el.addEventListener("input",function(e){furnQuery=e.target.value.trim();renderFurniture()});
 
 /* ---------- places ---------- */
 var scenario="all",zoneFilter="all",onlyFree=false,onlyBooking=false,placeQuery="";
@@ -816,9 +816,9 @@ $$("[data-scenario]").forEach(function(b){
     renderPlacesAnimated();
   });
 });
-$("#filterFree").addEventListener("click",function(){onlyFree=!onlyFree;this.classList.toggle("active",onlyFree);renderPlacesAnimated()});
-$("#filterBooking").addEventListener("click",function(){onlyBooking=!onlyBooking;this.classList.toggle("active",onlyBooking);renderPlacesAnimated()});
-$("#placeSearch").addEventListener("input",function(e){placeQuery=e.target.value.trim();renderPlaces()});
+var _el=document.querySelector("#filterFree");if(_el)_el.addEventListener("click",function(){onlyFree=!onlyFree;this.classList.toggle("active",onlyFree);renderPlacesAnimated()});
+var _el=document.querySelector("#filterBooking");if(_el)_el.addEventListener("click",function(){onlyBooking=!onlyBooking;this.classList.toggle("active",onlyBooking);renderPlacesAnimated()});
+var _el=document.querySelector("#placeSearch");if(_el)_el.addEventListener("input",function(e){placeQuery=e.target.value.trim();renderPlaces()});
 
 /* map index */
 function renderMap(){
@@ -890,8 +890,8 @@ function renderTrip(){
     });
   });
 }
-$("#clearTrip").addEventListener("click",function(){trip=[];renderTrip();renderPlaces()});
-$("#copyTrip").addEventListener("click",function(){
+var _el=document.querySelector("#clearTrip");if(_el)_el.addEventListener("click",function(){trip=[];renderTrip();renderPlaces()});
+var _el=document.querySelector("#copyTrip");if(_el)_el.addEventListener("click",function(){
   var btn=this;
   var text=trip.map(function(id,i){
     var p=window.PLACES.filter(function(x){return x.id===id})[0];
