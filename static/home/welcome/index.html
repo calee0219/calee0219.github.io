@@ -492,7 +492,8 @@ window.HOME_NOTES=[
 {zh:{t:"浴室",d:"淋浴後請刮除玻璃門上的水珠並開啟抽風，以防潮氣。毛巾可自由使用；離開時，請將用過的毛巾放入洗衣機即可，無須清洗。"},en:{t:"Bathroom",d:"After showering, please squeegee the glass and run the extractor against damp. Towels are yours to use; when you leave, simply place used towels in the washing machine — there is no need to wash them."}},
 {zh:{t:"廚房",d:"冰箱中的食物多可取用，不確定者請先詢問。烹調後請清洗鍋具並擦拭檯面；抽油煙機效能有限，請避免爆炒，鑄鐵鍋與碳鋼鍋請依其說明養護。"},en:{t:"Kitchen",d:"Most of what is in the fridge may be used; please ask about anything uncertain. Wash pans and wipe surfaces after cooking. Extraction is limited, so avoid stir-frying at fierce heat, and care for the cast-iron and carbon-steel pans as described."}},
 {zh:{t:"夜間安靜",d:"大樓隔音平常，晚間十一時後請放輕音量，於陽台交談時亦請低聲。"},en:{t:"Quiet at night",d:"Sound carries readily in this building. Please keep voices low after eleven in the evening, including on the balcony."}},
-{zh:{t:"鑰匙領取與歸還",d:"抵達 check-in 時，請至櫃檯出示證件領取鑰匙。住宿期間鑰匙由您自行保管，外出請隨身攜帶，並確認大門確實關閉；離開時，請將鑰匙交還櫃檯。Wi-Fi 資訊將由 Calee 另行提供，本頁不予刊載。"},en:{t:"Collecting and returning the keys",d:"On arrival, please present identification at the concierge desk to collect the keys. They remain in your keeping throughout your stay; please carry them when going out and ensure the door closes fully. On departure, please return the keys to the concierge desk. Wi-Fi details will be given by Calee separately and do not appear on this page."}}
+{zh:{t:"鑰匙領取與歸還",d:"抵達 check-in 時，請至櫃檯出示證件領取鑰匙。住宿期間鑰匙由您自行保管，外出請隨身攜帶，並確認大門確實關閉；離開時，請將鑰匙交還櫃檯。Wi-Fi 密碼貼在冰箱上，掃 QR code 即可連線。"},en:{t:"Collecting and returning the keys",d:"On arrival, please present identification at the concierge desk to collect the keys. They remain in your keeping throughout your stay; please carry them when going out and ensure the door closes fully. On departure, please return the keys to the concierge desk. The Wi-Fi password is posted on the fridge — simply scan the QR code to connect."}},
+{zh:{t:"大門上鎖：先把把手往上抬",d:"英國的門鎖與台灣不同：把門關上還不算鎖好。請先將把手往上抬到底（會感覺到門邊的鎖栓扣入門框），再轉動鑰匙上鎖，最後輕推把手確認推不動，才是真的鎖好。開門時順序相反：先轉鑰匙解鎖，再把把手往下壓開門。"},en:{t:"Locking the front door: lift the handle first",d:"British door locks differ from those in Taiwan: pulling the door shut does not lock it. Lift the handle fully upward first — you will feel the bolts engage with the frame — then turn the key, and check the handle will not push down. To open, reverse the order: turn the key back, then push the handle down."},link:{url:"https://www.youtube.com/watch?v=y79sGhOoIIY",zh:"看影片示範（英文）",en:"Watch a short video demonstration"}}
 ];
 window.NOTES=[
 {id:"eta",zh:{t:"ETA 電子旅行授權（台灣訪客）",d:"台灣列於 ETA 名單：費用 £20，效期兩年，僅應於 GOV.UK 或官方應用程式申請，仿冒網站收費可達數倍。請於訂購機票時一併辦理，未持 ETA 者將被拒絕登機。"},en:{t:"ETA (visitors from Taiwan)",d:"Taiwan is on the ETA list: £20, valid for two years, to be obtained only through GOV.UK or the official app, as imitation sites charge several times more. Apply when booking flights; without an ETA, boarding will be refused."}},
@@ -663,7 +664,7 @@ function renderFurniture(){
 function renderHomeNotes(){
   var box=$("#homeNotes");if(!box)return;
   box.innerHTML=window.HOME_NOTES.map(function(n){
-    return '<div class="note reveal"><h3>'+esc(n[lang].t)+"</h3><p>"+esc(n[lang].d)+"</p></div>";
+    return '<div class="note reveal"><h3>'+esc(n[lang].t)+"</h3><p>"+esc(n[lang].d)+"</p>"+(n.link?'<p><a href="'+esc(n.link.url)+'" target="_blank" rel="noopener">'+esc(n.link[lang])+"</a></p>":"")+"</div>";
   }).join("");
 }
 $$("[data-room]").forEach(function(b){
